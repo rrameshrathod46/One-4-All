@@ -15,7 +15,7 @@
     }
     .left-bar { display: flex; align-items: center; gap: 8px; }
     .brand { margin: 0; font-size: 1.05rem; font-weight: 800; }
-    .back-btn {
+    #backBtn {
       display: none; border: 1px solid #1d4ed8; background: #eff6ff; color: #1d4ed8;
       padding: 7px 12px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
     }
@@ -98,54 +98,54 @@
 <body>
   <header class="topbar">
     <div class="left-bar">
-      <button id="backBtn" class="back-btn" type="button" onclick="goHome()">← ಹಿಂದಕ್ಕೆ</button>
+      <button id="backBtn" type="button">← ಹಿಂದಕ್ಕೆ</button>
       <h1 id="topTitle" class="brand">One 4 All</h1>
     </div>
     <div class="lang-wrap">
-      <button id="btnKn" class="lang-btn active" type="button" onclick="setLang('kn')">ಕನ್ನಡ</button>
-      <button id="btnEn" class="lang-btn" type="button" onclick="setLang('en')">English</button>
+      <button id="btnKn" class="lang-btn active" type="button">ಕನ್ನಡ</button>
+      <button id="btnEn" class="lang-btn" type="button">English</button>
     </div>
   </header>
 
   <main id="homeScreen">
-    <input id="searchInp" type="text" placeholder="ಆಪ್ ಹುಡುಕಿ..." oninput="filterApps()" />
+    <input id="searchInp" type="text" placeholder="ಆಪ್ ಹುಡುಕಿ..." />
 
     <section class="cat-card cat-box">
       <h2 class="cat-title" data-kn="1. Calculators (ಲೆಕ್ಕಾಚಾರ)" data-en="1. Calculators">1. Calculators (ಲೆಕ್ಕಾಚಾರ)</h2>
       <div class="app-grid">
-        <button class="app-tile" type="button" data-app="calc" data-kn="Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)" data-en="Calculator" onclick="launchApp('calc')"><span class="app-icon">🧮</span><span>Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)</span></button>
-        <button class="app-tile" type="button" data-app="age" data-kn="Age Calculator (ವಯಸ್ಸು)" data-en="Age Calculator" onclick="launchApp('age')"><span class="app-icon">🎂</span><span>Age Calculator (ವಯಸ್ಸು)</span></button>
-        <button class="app-tile" type="button" data-app="pct" data-kn="Percentage (ಶೇಕಡಾ)" data-en="Percentage Calculator" onclick="launchApp('pct')"><span class="app-icon">📊</span><span>Percentage (ಶೇಕಡಾ)</span></button>
-        <button class="app-tile" type="button" data-app="unit" data-kn="Unit Converter (ಪರಿವರ್ತಕ)" data-en="Unit Converter" onclick="launchApp('unit')"><span class="app-icon">⚖️</span><span>Unit Converter (ಪರಿವರ್ತಕ)</span></button>
+        <button class="app-tile" type="button" data-app="calc" data-kn="Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)" data-en="Calculator"><span class="app-icon">🧮</span><span>Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)</span></button>
+        <button class="app-tile" type="button" data-app="age" data-kn="Age Calculator (ವಯಸ್ಸು)" data-en="Age Calculator"><span class="app-icon">🎂</span><span>Age Calculator (ವಯಸ್ಸು)</span></button>
+        <button class="app-tile" type="button" data-app="pct" data-kn="Percentage (ಶೇಕಡಾ)" data-en="Percentage Calculator"><span class="app-icon">📊</span><span>Percentage (ಶೇಕಡಾ)</span></button>
+        <button class="app-tile" type="button" data-app="unit" data-kn="Unit Converter (ಪರಿವರ್ತಕ)" data-en="Unit Converter"><span class="app-icon">⚖️</span><span>Unit Converter (ಪರಿವರ್ತಕ)</span></button>
       </div>
     </section>
 
     <section class="cat-card cat-box">
       <h2 class="cat-title" data-kn="2. PDF & Docs (ಡಾಕ್ಯುಮೆಂಟ್ ಮತ್ತು PDF)" data-en="2. PDF & Docs">2. PDF & Docs (ಡಾಕ್ಯುಮೆಂಟ್ ಮತ್ತು PDF)</h2>
       <div class="app-grid">
-        <button class="app-tile" type="button" data-app="scan" data-kn="Doc Scanner (ಸ್ಕ್ಯಾನರ್)" data-en="Doc Scanner" onclick="launchApp('scan')"><span class="app-icon">📄</span><span>Doc Scanner (ಸ್ಕ್ಯಾನರ್)</span></button>
-        <button class="app-tile" type="button" data-app="imgpdf" data-kn="Image to PDF (ಫೋಟೋ PDF)" data-en="Image to PDF" onclick="launchApp('imgpdf')"><span class="app-icon">🖼️</span><span>Image to PDF (ಫೋಟೋ PDF)</span></button>
-        <button class="app-tile" type="button" data-app="pdfview" data-kn="PDF Viewer (PDF ಓದು)" data-en="PDF Viewer" onclick="launchApp('pdfview')"><span class="app-icon">📕</span><span>PDF Viewer (PDF ಓದು)</span></button>
-        <button class="app-tile" type="button" data-app="docwrite" data-kn="Doc Writer (ಬರವಣಿಗೆ)" data-en="Doc Writer" onclick="launchApp('docwrite')"><span class="app-icon">✍️</span><span>Doc Writer (ಬರವಣಿಗೆ)</span></button>
+        <button class="app-tile" type="button" data-app="scan" data-kn="Doc Scanner (ಸ್ಕ್ಯಾನರ್)" data-en="Doc Scanner"><span class="app-icon">📄</span><span>Doc Scanner (ಸ್ಕ್ಯಾನರ್)</span></button>
+        <button class="app-tile" type="button" data-app="imgpdf" data-kn="Image to PDF (ಫೋಟೋ PDF)" data-en="Image to PDF"><span class="app-icon">🖼️</span><span>Image to PDF (ಫೋಟೋ PDF)</span></button>
+        <button class="app-tile" type="button" data-app="pdfview" data-kn="PDF Viewer (PDF ಓದು)" data-en="PDF Viewer"><span class="app-icon">📕</span><span>PDF Viewer (PDF ಓದು)</span></button>
+        <button class="app-tile" type="button" data-app="docwrite" data-kn="Doc Writer (ಬರವಣಿಗೆ)" data-en="Doc Writer"><span class="app-icon">✍️</span><span>Doc Writer (ಬರವಣಿಗೆ)</span></button>
       </div>
     </section>
 
     <section class="cat-card cat-box">
       <h2 class="cat-title" data-kn="3. Productivity (ದೈನಂದಿನ ಸಹಾಯಕ)" data-en="3. Productivity">3. Productivity (ದೈನಂದಿನ ಸಹಾಯಕ)</h2>
       <div class="app-grid">
-        <button class="app-tile" type="button" data-app="notes" data-kn="Notes (ಟಿಪ್ಪಣಿಗಳು)" data-en="Notes" onclick="launchApp('notes')"><span class="app-icon">📝</span><span>Notes (ಟಿಪ್ಪಣಿಗಳು)</span></button>
-        <button class="app-tile" type="button" data-app="reminder" data-kn="Reminder (ಜ್ಞಾಪಕ)" data-en="Reminder" onclick="launchApp('reminder')"><span class="app-icon">⏰</span><span>Reminder (ಜ್ಞಾಪಕ)</span></button>
-        <button class="app-tile" type="button" data-app="calendar" data-kn="Calendar (ಕ್ಯಾಲೆಂಡರ್)" data-en="Calendar" onclick="launchApp('calendar')"><span class="app-icon">📅</span><span>Calendar (ಕ್ಯಾಲೆಂಡರ್)</span></button>
-        <button class="app-tile" type="button" data-app="translator" data-kn="Translator (ಅನುವಾದಕ)" data-en="Translator" onclick="launchApp('translator')"><span class="app-icon">🌐</span><span>Translator (ಅನುವಾದಕ)</span></button>
+        <button class="app-tile" type="button" data-app="notes" data-kn="Notes (ಟಿಪ್ಪಣಿಗಳು)" data-en="Notes"><span class="app-icon">📝</span><span>Notes (ಟಿಪ್ಪಣಿಗಳು)</span></button>
+        <button class="app-tile" type="button" data-app="reminder" data-kn="Reminder (ಜ್ಞಾಪಕ)" data-en="Reminder"><span class="app-icon">⏰</span><span>Reminder (ಜ್ಞಾಪಕ)</span></button>
+        <button class="app-tile" type="button" data-app="calendar" data-kn="Calendar (ಕ್ಯಾಲೆಂಡರ್)" data-en="Calendar"><span class="app-icon">📅</span><span>Calendar (ಕ್ಯಾಲೆಂಡರ್)</span></button>
+        <button class="app-tile" type="button" data-app="translator" data-kn="Translator (ಅನುವಾದಕ)" data-en="Translator"><span class="app-icon">🌐</span><span>Translator (ಅನುವಾದಕ)</span></button>
       </div>
     </section>
 
     <section class="cat-card cat-box">
       <h2 class="cat-title" data-kn="4. Smart Camera & QR (ಕ್ಯಾಮೆರಾ ಮತ್ತು QR)" data-en="4. Smart Camera & QR">4. Smart Camera & QR (ಕ್ಯಾಮೆರಾ ಮತ್ತು QR)</h2>
       <div class="app-grid">
-        <button class="app-tile" type="button" data-app="qrscan" data-kn="QR Scanner" data-en="QR Scanner" onclick="launchApp('qrscan')"><span class="app-icon">📷</span><span>QR Scanner</span></button>
-        <button class="app-tile" type="button" data-app="qrgen" data-kn="QR Generator" data-en="QR Generator" onclick="launchApp('qrgen')"><span class="app-icon">🔳</span><span>QR Generator</span></button>
-        <button class="app-tile" type="button" data-app="gpscam" data-kn="GPS Camera (GPS ಫೋಟೋ)" data-en="GPS Camera" onclick="launchApp('gpscam')"><span class="app-icon">📍</span><span>GPS Camera (GPS ಫೋಟೋ)</span></button>
+        <button class="app-tile" type="button" data-app="qrscan" data-kn="QR Scanner" data-en="QR Scanner"><span class="app-icon">📷</span><span>QR Scanner</span></button>
+        <button class="app-tile" type="button" data-app="qrgen" data-kn="QR Generator" data-en="QR Generator"><span class="app-icon">🔳</span><span>QR Generator</span></button>
+        <button class="app-tile" type="button" data-app="gpscam" data-kn="GPS Camera (GPS ಫೋಟೋ)" data-en="GPS Camera"><span class="app-icon">📍</span><span>GPS Camera (GPS ಫೋಟೋ)</span></button>
       </div>
     </section>
   </main>
@@ -155,179 +155,197 @@
   </section>
 
   <script>
-    var lang = "kn";
-    var currentApp = null;
-    var stream = null;
-    var qrLoop = null;
-    var calcExpr = "";
+    (function () {
+      var lang = "kn";
+      var currentApp = null;
+      var stream = null;
+      var qrLoop = null;
+      var calcExpr = "";
 
-    window.onerror = function (msg) {
-      var box = document.getElementById("appContent");
-      if (box && currentApp) {
-        box.innerHTML = '<div class="out">Error: ' + msg + '</div>';
+      function stopMedia() {
+        if (qrLoop) { clearInterval(qrLoop); qrLoop = null; }
+        if (stream && stream.getTracks) {
+          stream.getTracks().forEach(function (tr) { tr.stop(); });
+          stream = null;
+        }
       }
-    };
 
-    function stopMedia() {
-      if (qrLoop) { clearInterval(qrLoop); qrLoop = null; }
-      if (stream && stream.getTracks) {
-        stream.getTracks().forEach(function (tr) { tr.stop(); });
-        stream = null;
+      function setLang(l) {
+        lang = (l === "en") ? "en" : "kn";
+        document.getElementById("btnKn").classList.toggle("active", lang === "kn");
+        document.getElementById("btnEn").classList.toggle("active", lang === "en");
+        document.getElementById("backBtn").textContent = (lang === "kn") ? "← ಹಿಂದಕ್ಕೆ" : "← Back";
+        document.getElementById("searchInp").placeholder = (lang === "kn") ? "ಆಪ್ ಹುಡುಕಿ..." : "Search app...";
+
+        document.querySelectorAll("[data-kn]").forEach(function (el) {
+          var val = el.getAttribute("data-" + lang);
+          if (!val) return;
+          var span = el.querySelector("span:last-child");
+          if (span) span.textContent = val;
+          else el.textContent = val;
+        });
+
+        if (currentApp) renderAppScreen(currentApp);
+        else document.getElementById("topTitle").textContent = (lang === "kn") ? "One 4 All — ಆಪ್‌ಗಳು" : "One 4 All — Apps";
       }
-    }
 
-    function setLang(l) {
-      lang = (l === "en") ? "en" : "kn";
-      document.getElementById("btnKn").classList.toggle("active", lang === "kn");
-      document.getElementById("btnEn").classList.toggle("active", lang === "en");
-      document.getElementById("backBtn").textContent = (lang === "kn") ? "← ಹಿಂದಕ್ಕೆ" : "← Back";
-      document.getElementById("searchInp").placeholder = (lang === "kn") ? "ಆಪ್ ಹುಡುಕಿ..." : "Search app...";
+      function filterApps() {
+        var q = (document.getElementById("searchInp").value || "").toLowerCase().trim();
+        document.querySelectorAll(".cat-box").forEach(function (box) {
+          var visible = 0;
+          box.querySelectorAll(".app-tile").forEach(function (tile) {
+            var ok = !q || tile.textContent.toLowerCase().indexOf(q) !== -1;
+            tile.style.display = ok ? "" : "none";
+            if (ok) visible++;
+          });
+          box.style.display = visible ? "" : "none";
+        });
+      }
 
-      document.querySelectorAll("[data-kn]").forEach(function (el) {
-        var val = el.getAttribute("data-" + lang);
-        if (!val) return;
-        var span = el.querySelector("span:last-child");
-        if (span) span.textContent = val;
-        else el.textContent = val;
-      });
+      function launchApp(appKey) {
+        stopMedia();
+        currentApp = appKey;
+        document.getElementById("homeScreen").style.setProperty("display", "none", "important");
+        document.getElementById("appScreen").style.setProperty("display", "block", "important");
+        document.getElementById("backBtn").style.setProperty("display", "inline-block", "important");
+        renderAppScreen(appKey);
+        window.scrollTo(0, 0);
+      }
 
-      if (currentApp) {
-        renderAppScreen(currentApp);
-      } else {
+      function goHome() {
+        stopMedia();
+        currentApp = null;
+        document.getElementById("appScreen").style.setProperty("display", "none", "important");
+        document.getElementById("backBtn").style.setProperty("display", "none", "important");
+        document.getElementById("homeScreen").style.setProperty("display", "block", "important");
         document.getElementById("topTitle").textContent = (lang === "kn") ? "One 4 All — ಆಪ್‌ಗಳು" : "One 4 All — Apps";
       }
-    }
 
-    function filterApps() {
-      var q = (document.getElementById("searchInp").value || "").toLowerCase().trim();
-      document.querySelectorAll(".cat-box").forEach(function (box) {
-        var visible = 0;
-        box.querySelectorAll(".app-tile").forEach(function (tile) {
-          var ok = !q || tile.textContent.toLowerCase().indexOf(q) !== -1;
-          tile.style.display = ok ? "" : "none";
-          if (ok) visible++;
-        });
-        box.style.display = visible ? "" : "none";
-      });
-    }
-
-    function launchApp(appKey) {
-      stopMedia();
-      currentApp = appKey;
-      document.getElementById("homeScreen").style.setProperty("display", "none", "important");
-      document.getElementById("appScreen").style.setProperty("display", "block", "important");
-      document.getElementById("backBtn").style.setProperty("display", "inline-block", "important");
-      renderAppScreen(appKey);
-      window.scrollTo(0, 0);
-    }
-
-    function goHome() {
-      stopMedia();
-      currentApp = null;
-      document.getElementById("appScreen").style.setProperty("display", "none", "important");
-      document.getElementById("backBtn").style.setProperty("display", "none", "important");
-      document.getElementById("homeScreen").style.setProperty("display", "block", "important");
-      document.getElementById("topTitle").textContent = (lang === "kn") ? "One 4 All — ಆಪ್‌ಗಳು" : "One 4 All — Apps";
-    }
-
-    function getAppLabel(appKey) {
-      var t = document.querySelector('.app-tile[data-app="' + appKey + '"]');
-      return t ? t.getAttribute("data-" + lang) : appKey;
-    }
-
-    function renderAppScreen(key) {
-      document.getElementById("topTitle").textContent = getAppLabel(key);
-      var box = document.getElementById("appContent");
-
-      if (key === "calc") {
-        var keys = ["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"];
-        var html = '<input id="cScr" class="calc-display" readonly value="' + calcExpr + '" /><div class="calc-keys">';
-        keys.forEach(function (k) {
-          var cls = "calc-key" + (k === "=" ? " eq" : (["/","*","-","+","C"].indexOf(k) !== -1 ? " op" : ""));
-          html += '<button class="' + cls + '" type="button" onclick="pressCalc(\'' + k + '\')">' + k + '</button>';
-        });
-        html += '</div>';
-        box.innerHTML = html;
-      } else if (key === "age") {
-        box.innerHTML = '<label>' + (lang === "kn" ? "ಜನ್ಮ ದಿನಾಂಕ:" : "Date of Birth:") + '</label><br><input type="date" id="dobInp" /><button class="btn" type="button" onclick="calcAge()">' + (lang === "kn" ? "ಲೆಕ್ಕ ಹಾಕಿ" : "Calculate") + '</button><div class="out" id="ageRes"></div>';
-      } else if (key === "pct") {
-        box.innerHTML = '<input type="number" id="pctA" placeholder="' + (lang === "kn" ? "ಭಾಗ (ಉದಾ: 45)" : "Part (e.g. 45)") + '" /><input type="number" id="pctB" placeholder="' + (lang === "kn" ? "ಒಟ್ಟು (ಉದಾ: 60)" : "Total (e.g. 60)") + '" /><button class="btn" type="button" onclick="calcPct()">%</button><div class="out" id="pctRes"></div>';
-      } else if (key === "unit") {
-        box.innerHTML = '<input type="number" id="unitVal" placeholder="1000" /><select id="unitType"><option value="m_km">Meters → KM</option><option value="km_m">KM → Meters</option><option value="g_kg">Grams → KG</option><option value="kg_g">KG → Grams</option></select><button class="btn" type="button" onclick="calcUnit()">' + (lang === "kn" ? "ಪರಿವರ್ತಿಸಿ" : "Convert") + '</button><div class="out" id="unitRes"></div>';
-      } else if (key === "scan") {
-        box.innerHTML = '<input type="file" id="scanFile" accept="image/*" capture="environment" /><br><button class="btn" type="button" onclick="runScan()">' + (lang === "kn" ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ" : "Scan Doc") + '</button><button class="btn sec" type="button" onclick="saveCanvas(\'scanCan\',\'scanned-doc.png\')">' + (lang === "kn" ? "ಡೌನ್‌ಲೋಡ್" : "Download") + '</button><br><canvas id="scanCan" width="320" height="200"></canvas>';
-      } else if (key === "imgpdf") {
-        box.innerHTML = '<input type="file" id="imgPdfFile" accept="image/*" onchange="previewImgPdf(this)" /><br><button class="btn" type="button" onclick="makeSimplePdf()">' + (lang === "kn" ? "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ" : "Download PDF") + '</button><div id="imgPdfPreview"></div><div class="out" id="imgPdfMsg"></div>';
-      } else if (key === "pdfview") {
-        box.innerHTML = '<input type="file" accept="application/pdf" onchange="loadPdf(this)" /><div id="pdfHolder"></div>';
-      } else if (key === "docwrite") {
-        var dTxt = "";
-        try { dTxt = localStorage.getItem("one4all_doc_v2") || ""; } catch (e) {}
-        box.innerHTML = '<textarea id="docEditor" placeholder="' + (lang === "kn" ? "ಇಲ್ಲಿ ಬರೆಯಿರಿ..." : "Write document...") + '">' + dTxt + '</textarea><br><button class="btn" type="button" onclick="saveDocV2()">' + (lang === "kn" ? "ಸೇವ್" : "Save") + '</button><button class="btn sec" type="button" onclick="dlDocV2()">' + (lang === "kn" ? ".txt ಡೌನ್‌ಲೋಡ್" : "Download .txt") + '</button><div class="out" id="docMsg"></div>';
-      } else if (key === "notes") {
-        box.innerHTML = '<input id="noteTitle" placeholder="' + (lang === "kn" ? "ಹೊಸ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ..." : "Write a note...") + '" /><button class="btn" type="button" onclick="addNoteItem()">' + (lang === "kn" ? "ಸೇರಿಸಿ" : "Add") + '</button><div id="notesList"></div>';
-        paintNotes();
-      } else if (key === "reminder") {
-        box.innerHTML = '<input id="remTitle" placeholder="' + (lang === "kn" ? "ಜ್ಞಾಪಕದ ಹೆಸರು..." : "Reminder title...") + '" /><input type="time" id="remClock" /><button class="btn" type="button" onclick="addRemItem()">' + (lang === "kn" ? "ಸೇರಿಸಿ" : "Add") + '</button><div id="remItemsList"></div>';
-        paintReminders();
-      } else if (key === "calendar") {
-        paintCalendar(box);
-      } else if (key === "translator") {
-        box.innerHTML = '<textarea id="trSource" placeholder="' + (lang === "kn" ? "ಅನುವಾದಿಸಲು ಬರೆಯಿರಿ..." : "Enter text to translate...") + '"></textarea><br><button class="btn" type="button" onclick="translateNow()">' + (lang === "kn" ? "ಅನುವಾದಿಸಿ" : "Translate") + '</button><div class="out" id="trResult"></div>';
-      } else if (key === "qrscan") {
-        box.innerHTML = '<button class="btn" type="button" onclick="openQrCam()">' + (lang === "kn" ? "ಕ್ಯಾಮೆರಾ ಆನ್" : "Start Camera") + '</button><button class="btn sec" type="button" onclick="stopMedia()">' + (lang === "kn" ? "ಆಫ್" : "Stop") + '</button><br><video id="qrVideoEl" autoplay playsinline style="width:280px;display:none;"></video><div class="out" id="qrScanResult"></div>';
-      } else if (key === "qrgen") {
-        box.innerHTML = '<input id="qrTextInp" placeholder="' + (lang === "kn" ? "ಲಿಂಕ್ ಅಥವಾ ಟೆಕ್ಸ್ಟ್ ಬರೆಯಿರಿ..." : "Enter text or URL...") + '" /><button class="btn" type="button" onclick="buildQr()">' + (lang === "kn" ? "QR ರಚಿಸಿ" : "Generate QR") + '</button><div id="qrImgBox"></div>';
-      } else if (key === "gpscam") {
-        box.innerHTML = '<input type="file" id="gpsImgInp" accept="image/*" capture="environment" /><br><button class="btn" type="button" onclick="stampGpsNow()">' + (lang === "kn" ? "GPS + ಸಮಯ ಸ್ಟ್ಯಾಂಪ್" : "Stamp GPS + Time") + '</button><button class="btn sec" type="button" onclick="saveCanvas(\'gpsCan\',\'gps-photo.png\')">' + (lang === "kn" ? "ಡೌನ್‌ಲೋಡ್" : "Download") + '</button><div class="out" id="gpsOutBox"></div><canvas id="gpsCan" width="320" height="220"></canvas>';
+      function getAppLabel(appKey) {
+        var t = document.querySelector('.app-tile[data-app="' + appKey + '"]');
+        return t ? t.getAttribute("data-" + lang) : appKey;
       }
-    }
 
-    function pressCalc(k) {
-      if (k === "C") {
-        calcExpr = "";
-      } else if (k === "=") {
+      function getList(key) {
         try {
-          if (!/^[0-9+\-*/().\s]+$/.test(calcExpr)) throw 1;
-          calcExpr = String(Function("return (" + calcExpr + ")")());
-        } catch (e) {
-          calcExpr = "Error";
-        }
-      } else {
-        if (calcExpr === "Error") calcExpr = "";
-        calcExpr += k;
+          var d = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(d) ? d : [];
+        } catch (e) { return []; }
       }
-      var scr = document.getElementById("cScr");
-      if (scr) scr.value = calcExpr;
-    }
 
-    function calcAge() {
-      var dob = new Date(document.getElementById("dobInp").value);
-      if (isNaN(dob.getTime())) return;
-      var now = new Date();
-      var y = now.getFullYear() - dob.getFullYear();
-      var m = now.getMonth() - dob.getMonth();
-      var d = now.getDate() - dob.getDate();
-      if (d < 0) { m--; d += 30; }
-      if (m < 0) { y--; m += 12; }
-      document.getElementById("ageRes").textContent = (lang === "kn")
-        ? (y + " ವರ್ಷ " + m + " ತಿಂಗಳು " + d + " ದಿನ")
-        : (y + " years " + m + " months " + d + " days");
-    }
+      function renderAppScreen(key) {
+        document.getElementById("topTitle").textContent = getAppLabel(key);
+        var box = document.getElementById("appContent");
 
-    function calcPct() {
-      var a = parseFloat(document.getElementById("pctA").value);
-      var b = parseFloat(document.getElementById("pctB").value);
-      if (!b) return;
-      document.getElementById("pctRes").textContent = ((a / b) * 100).toFixed(2) + "%";
-    }
-
-    function calcUnit() {
-      var v = parseFloat(document.getElementById("unitVal").value);
-      var t = document.getElementById("unitType").value;
-      if (isNaN(v)) return;
-      var map = {
-        m_km: (v / 1000) + " km",
-        km_m: (v * 1000) + " m",
-        g_kg: (v / 1000) + " kg",
-        kg_g: (v * 1000) + " g"
+        if (key === "calc") {
+          var keys = ["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"];
+          var html = '<input id="cScr" class="calc-display" readonly value="' + calcExpr + '" /><div class="calc-keys">';
+          keys.forEach(function (k) {
+            var cls = "calc-key" + (k === "=" ? " eq" : (["/","*","-","+","C"].indexOf(k) !== -1 ? " op" : ""));
+            html += '<button class="' + cls + '" type="button" data-k="' + k + '">' + k + '</button>';
+          });
+          html += '</div>';
+          box.innerHTML = html;
+          box.querySelectorAll(".calc-key").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var k = btn.getAttribute("data-k");
+              if (k === "C") calcExpr = "";
+              else if (k === "=") {
+                try {
+                  if (!/^[0-9+\-*/().\s]+$/.test(calcExpr)) throw 1;
+                  calcExpr = String(Function("return (" + calcExpr + ")")());
+                } catch (e) { calcExpr = "Error"; }
+              } else {
+                if (calcExpr === "Error") calcExpr = "";
+                calcExpr += k;
+              }
+              document.getElementById("cScr").value = calcExpr;
+            });
+          });
+        } else if (key === "age") {
+          box.innerHTML = '<label>' + (lang === "kn" ? "ಜನ್ಮ ದಿನಾಂಕ:" : "Date of Birth:") + '</label><br><input type="date" id="dobInp" /><button class="btn" id="ageGo" type="button">' + (lang === "kn" ? "ಲೆಕ್ಕ ಹಾಕಿ" : "Calculate") + '</button><div class="out" id="ageRes"></div>';
+          document.getElementById("ageGo").addEventListener("click", function () {
+            var dob = new Date(document.getElementById("dobInp").value);
+            if (isNaN(dob.getTime())) return;
+            var now = new Date();
+            var y = now.getFullYear() - dob.getFullYear();
+            var m = now.getMonth() - dob.getMonth();
+            var d = now.getDate() - dob.getDate();
+            if (d < 0) { m--; d += 30; }
+            if (m < 0) { y--; m += 12; }
+            document.getElementById("ageRes").textContent = (lang === "kn") ? (y + " ವರ್ಷ " + m + " ತಿಂಗಳು " + d + " ದಿನ") : (y + "y " + m + "m " + d + "d");
+          });
+        } else if (key === "pct") {
+          box.innerHTML = '<input type="number" id="pctA" placeholder="45" /><input type="number" id="pctB" placeholder="60" /><button class="btn" id="pctGo" type="button">%</button><div class="out" id="pctRes"></div>';
+          document.getElementById("pctGo").addEventListener("click", function () {
+            var a = parseFloat(document.getElementById("pctA").value);
+            var b = parseFloat(document.getElementById("pctB").value);
+            if (!b) return;
+            document.getElementById("pctRes").textContent = ((a / b) * 100).toFixed(2) + "%";
+          });
+        } else if (key === "unit") {
+          box.innerHTML = '<input type="number" id="unitVal" placeholder="1000" /><select id="unitType"><option value="m_km">m → km</option><option value="km_m">km → m</option><option value="g_kg">g → kg</option><option value="kg_g">kg → g</option></select><button class="btn" id="unitGo" type="button">Convert</button><div class="out" id="unitRes"></div>';
+          document.getElementById("unitGo").addEventListener("click", function () {
+            var v = parseFloat(document.getElementById("unitVal").value);
+            var t = document.getElementById("unitType").value;
+            if (isNaN(v)) return;
+            var map = { m_km: (v / 1000) + " km", km_m: (v * 1000) + " m", g_kg: (v / 1000) + " kg", kg_g: (v * 1000) + " g" };
+            document.getElementById("unitRes").textContent = map[t];
+          });
+        } else if (key === "scan") {
+          box.innerHTML = '<input type="file" id="scanFile" accept="image/*" capture="environment" /><br><button class="btn" id="scanGo" type="button">Scan</button><canvas id="scanCan" width="320" height="200"></canvas>';
+          document.getElementById("scanGo").addEventListener("click", function () {
+            var f = document.getElementById("scanFile").files[0];
+            if (!f) return;
+            var img = new Image();
+            img.onload = function () {
+              var c = document.getElementById("scanCan");
+              c.width = img.width; c.height = img.height;
+              var ctx = c.getContext("2d");
+              ctx.filter = "grayscale(100%) contrast(160%)";
+              ctx.drawImage(img, 0, 0);
+            };
+            img.src = URL.createObjectURL(f);
+          });
+        } else if (key === "imgpdf") {
+          box.innerHTML = '<input type="file" id="imgPdfFile" accept="image/*" /><br><button class="btn" id="pdfDlGo" type="button">Download PDF</button><div id="imgPdfPrev"></div><div class="out" id="imgPdfMsg"></div>';
+          document.getElementById("imgPdfFile").addEventListener("change", function () {
+            var f = this.files[0];
+            if (f) document.getElementById("imgPdfPrev").innerHTML = '<img class="preview-img" src="' + URL.createObjectURL(f) + '" />';
+          });
+          document.getElementById("pdfDlGo").addEventListener("click", function () {
+            var f = document.getElementById("imgPdfFile").files[0];
+            if (!f) return;
+            var r = new FileReader();
+            r.onload = function () {
+              var bin = atob(r.result.split(",")[1]);
+              var pdf = "%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >> endobj\n4 0 obj << /Type /XObject /Subtype /Image /Width 300 /Height 300 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + bin.length + " >> stream\n" + bin + "\nendstream\nendobj\n5 0 obj << /Length 44 >> stream\nq 595 0 0 842 0 0 cm /Im0 Do Q\nendstream\nendobj\nxref\n0 6\n0000000000 65535 f \ntrailer << /Size 6 /Root 1 0 R >>\nstartxref\n0\n%%EOF";
+              var a = document.createElement("a");
+              a.href = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
+              a.download = "image-doc.pdf";
+              a.click();
+              document.getElementById("imgPdfMsg").textContent = "PDF Ready";
+            };
+            r.readAsDataURL(f);
+          });
+        } else if (key === "pdfview") {
+          box.innerHTML = '<input type="file" id="pdfPick" accept="application/pdf" /><div id="pdfBox"></div>';
+          document.getElementById("pdfPick").addEventListener("change", function () {
+            var f = this.files[0];
+            if (f) document.getElementById("pdfBox").innerHTML = '<iframe class="pdf-view" src="' + URL.createObjectURL(f) + '"></iframe>';
+          });
+        } else if (key === "docwrite") {
+          var oldD = "";
+          try { oldD = localStorage.getItem("one4all_doc_v3") || ""; } catch (e) {}
+          box.innerHTML = '<textarea id="docArea">' + oldD + '</textarea><br><button class="btn" id="docSaveBtn" type="button">Save</button><div class="out" id="docSt"></div>';
+          document.getElementById("docSaveBtn").addEventListener("click", function () {
+            var v = document.getElementById("docArea").value;
+            try { localStorage.setItem("one4all_doc_v3", v); } catch (e) {}
+            document.getElementById("docSt").textContent = "Saved";
+          });
+        } else if (key === "notes") {
+          box.innerHTML = '<input id="nInp" placeholder="Note..." /><button class="btn" id="nAddBtn" type="button">+</button><div id="nList"></div>';
+          var drawN = function () {
+            var list = getList("one4all_n3");
+            var wrap = document.getElementById("nList");
+            wrap.innerHTML = "";
