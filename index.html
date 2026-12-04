@@ -11,12 +11,13 @@
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: #ffffff; border-bottom: 1px solid #dbe3ef;
-      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .brand { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .left-bar { display: flex; align-items: center; gap: 8px; }
+    .brand { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .back-btn {
-      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
-      padding: 7px 12px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+      display: none; border: 1px solid #1d4ed8; background: #eff6ff; color: #1d4ed8;
+      padding: 7px 12px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
     }
     .lang-wrap { display: flex; gap: 6px; }
     .lang-btn {
@@ -36,14 +37,13 @@
     }
     .cat-title { margin: 0 0 10px; font-size: 0.98rem; color: #1e40af; font-weight: 800; }
     .app-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px;
     }
     .app-tile {
       background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
       padding: 12px; text-align: left; cursor: pointer; font-weight: 700;
       font-size: 0.88rem; color: #0f172a; display: flex; flex-direction: column; gap: 6px;
     }
-    .app-tile:active { transform: scale(0.98); background: #dbeafe; }
     .app-icon { font-size: 1.25rem; }
 
     #appScreen {
@@ -97,8 +97,8 @@
 </head>
 <body>
   <header class="topbar">
-    <div style="display:flex;align-items:center;gap:8px;">
-      <button id="backBtn" class="back-btn" type="button" style="display:none;" onclick="goHome()">← Back</button>
+    <div class="left-bar">
+      <button id="backBtn" class="back-btn" type="button" onclick="goHome()">← ಹಿಂದಕ್ಕೆ</button>
       <h1 id="topTitle" class="brand">One 4 All</h1>
     </div>
     <div class="lang-wrap">
@@ -108,7 +108,7 @@
   </header>
 
   <main id="homeScreen">
-    <input id="searchInp" type="text" placeholder="ಆಪ್ ಹುಡುಕಿ / Search app..." oninput="filterApps()" />
+    <input id="searchInp" type="text" placeholder="ಆಪ್ ಹುಡುಕಿ..." oninput="filterApps()" />
 
     <section class="cat-card cat-box">
       <h2 class="cat-title" data-kn="1. Calculators (ಲೆಕ್ಕಾಚಾರ)" data-en="1. Calculators">1. Calculators (ಲೆಕ್ಕಾಚಾರ)</h2>
@@ -161,6 +161,13 @@
     var qrLoop = null;
     var calcExpr = "";
 
+    window.onerror = function (msg) {
+      var box = document.getElementById("appContent");
+      if (box && currentApp) {
+        box.innerHTML = '<div class="out">Error: ' + msg + '</div>';
+      }
+    };
+
     function stopMedia() {
       if (qrLoop) { clearInterval(qrLoop); qrLoop = null; }
       if (stream && stream.getTracks) {
@@ -207,9 +214,9 @@
     function launchApp(appKey) {
       stopMedia();
       currentApp = appKey;
-      document.getElementById("homeScreen").style.display = "none";
-      document.getElementById("appScreen").style.display = "block";
-      document.getElementById("backBtn").style.display = "inline-block";
+      document.getElementById("homeScreen").style.setProperty("display", "none", "important");
+      document.getElementById("appScreen").style.setProperty("display", "block", "important");
+      document.getElementById("backBtn").style.setProperty("display", "inline-block", "important");
       renderAppScreen(appKey);
       window.scrollTo(0, 0);
     }
@@ -217,9 +224,9 @@
     function goHome() {
       stopMedia();
       currentApp = null;
-      document.getElementById("appScreen").style.display = "none";
-      document.getElementById("backBtn").style.display = "none";
-      document.getElementById("homeScreen").style.display = "block";
+      document.getElementById("appScreen").style.setProperty("display", "none", "important");
+      document.getElementById("backBtn").style.setProperty("display", "none", "important");
+      document.getElementById("homeScreen").style.setProperty("display", "block", "important");
       document.getElementById("topTitle").textContent = (lang === "kn") ? "One 4 All — ಆಪ್‌ಗಳು" : "One 4 All — Apps";
     }
 
@@ -324,14 +331,3 @@
         km_m: (v * 1000) + " m",
         g_kg: (v / 1000) + " kg",
         kg_g: (v * 1000) + " g"
-      };
-      document.getElementById("unitRes").textContent = map[t];
-    }
-
-    function runScan() {
-      var f = document.getElementById("scanFile").files[0];
-      if (!f) return;
-      var img = new Image();
-      img.onload = function () {
-        var c = document.getElementById("scanCan");
-        c.width = img
