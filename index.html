@@ -3,446 +3,325 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One 4 All | ಆಲ್-ಇನ್-ಒನ್ ಟೂಲ್ಸ್</title>
+  <title>One 4 All</title>
   <style>
-    :root {
-      --bg: #eef2f8;
-      --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --soft: #eff6ff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #dbe3ef;
-      --ok-bg: #dcfce7;
-      --ok-fg: #15803d;
-      --warn-bg: #fef3c7;
-      --warn-fg: #b45309;
-    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Kannada", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
-
+    body { margin: 0; background: #eef2f8; color: #0f172a; }
     header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 20;
+      background: #ffffff; border-bottom: 1px solid #dbe3ef; padding: 12px 14px;
     }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-title { margin: 0; font-size: 1.08rem; font-weight: 800; }
-    .meta-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
-    .sub-text { font-size: 0.78rem; color: var(--muted); }
-    .status-pill {
-      font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-      background: var(--ok-bg); color: var(--ok-fg);
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { margin: 0; font-size: 1.1rem; font-weight: 800; }
+    .lang-box { display: flex; gap: 6px; }
+    .lang-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #1d4ed8;
+      background: #fff; color: #1d4ed8; font-weight: 700; cursor: pointer;
     }
-    .status-pill.offline { background: var(--warn-bg); color: var(--warn-fg); }
-
-    .lang-switch {
-      display: flex; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px;
+    .lang-btn.active { background: #1d4ed8; color: #fff; }
+    #searchBox {
+      width: 100%; margin-top: 10px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.95rem;
     }
-    .lang-switch button {
-      border: none; background: transparent; padding: 6px 13px;
-      border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: var(--text);
-    }
-    .lang-switch button.active { background: var(--primary); color: #fff; }
-
-    .search-box { margin-top: 10px; }
-    .search-input {
-      width: 100%; padding: 10px 13px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg); font-size: 0.92rem; outline: none;
-    }
-    .search-input:focus { border-color: var(--primary); background: #fff; }
-
-    main { max-width: 920px; margin: 0 auto; padding: 14px 14px 40px; }
-
+    main { max-width: 900px; margin: 0 auto; padding: 14px; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      background: #fff; border: 1px solid #dbe3ef; border-radius: 14px;
+      padding: 14px; margin-bottom: 14px;
     }
-    .card-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; gap: 8px;
+    .card h2 { margin: 0 0 10px; font-size: 0.98rem; color: #1e40af; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 9px; }
+    .tool-btn {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid #bfdbfe;
+      background: #eff6ff; color: #0f172a; font-weight: 700; text-align: left;
+      cursor: pointer; font-size: 0.88rem;
     }
-    .card-title { margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--primary-dark); }
-    .badge-count {
-      font-size: 0.74rem; font-weight: 700; color: var(--primary);
-      background: var(--soft); padding: 3px 8px; border-radius: 999px;
+    .tool-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .work {
+      background: #fff; border: 2px solid #93c5fd; border-radius: 14px;
+      padding: 16px; margin-top: 14px;
     }
-
-    .tool-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px;
+    .work h3 { margin: 0 0 10px; font-size: 1rem; }
+    input, select, textarea, button.act {
+      padding: 9px 11px; border-radius: 9px; border: 1px solid #cbd5e1;
+      font-size: 0.92rem; margin: 4px 4px 4px 0;
     }
-    .tool-tile {
-      background: var(--soft); border: 1px solid #c7dafe; border-radius: 12px;
-      padding: 11px 12px; text-align: left; cursor: pointer;
-      font-weight: 700; font-size: 0.87rem; color: var(--text);
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-    .tool-tile:active { transform: scale(0.98); }
-    .tool-tile.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .workspace {
-      background: var(--card); border: 2px solid #bfdbfe;
-      border-radius: 16px; padding: 16px; margin-top: 14px;
-    }
-    .workspace h3 { margin: 0 0 10px; font-size: 1rem; color: var(--text); }
-    input, select, textarea, button.primary-btn, button.sec-btn {
-      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
-      font-size: 0.92rem; margin: 4px 3px 4px 0;
-    }
-    textarea { width: 100%; min-height: 90px; }
-    button.primary-btn {
-      background: var(--primary); color: #fff; border: none; font-weight: 700; cursor: pointer;
-    }
-    button.primary-btn:hover { background: var(--primary-dark); }
-    button.sec-btn {
-      background: var(--soft); color: var(--primary-dark); border: 1px solid #bfdbfe; font-weight: 700; cursor: pointer;
-    }
-    .output-box { margin-top: 12px; font-weight: 700; color: var(--primary-dark); white-space: pre-line; }
-    .muted-note { color: var(--muted); font-size: 0.86rem; margin: 0; }
-    .rem-row { padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; font-weight: 600; }
-    canvas, video, iframe {
-      max-width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px;
-    }
-    iframe.pdf-frame { width: 100%; height: 360px; }
+    textarea { width: 100%; min-height: 85px; }
+    button.act { background: #1d4ed8; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    .res { margin-top: 10px; font-weight: 700; color: #1e40af; white-space: pre-line; }
+    canvas, video, iframe { max-width: 100%; border-radius: 10px; border: 1px solid #cbd5e1; margin-top: 8px; }
+    iframe.pdf-box { width: 100%; height: 340px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="top-row">
-      <div>
-        <h1 class="brand-title" id="appTitle">One 4 All</h1>
-        <div class="meta-row">
-          <span class="sub-text" id="appSub"></span>
-          <span class="status-pill" id="netStatus"></span>
-        </div>
-      </div>
-      <div class="lang-switch">
-        <button id="btnKn" type="button" onclick="setLang('kn')">ಕನ್ನಡ</button>
-        <button id="btnEn" type="button" onclick="setLang('en')">English</button>
+    <div class="top-bar">
+      <h1 id="mainTitle">One 4 All</h1>
+      <div class="lang-box">
+        <button id="knBtn" class="lang-btn active" type="button" onclick="switchLang('kn')">ಕನ್ನಡ</button>
+        <button id="enBtn" class="lang-btn" type="button" onclick="switchLang('en')">English</button>
       </div>
     </div>
-    <div class="search-box">
-      <input id="searchInput" class="search-input" oninput="onSearch(this.value)" />
-    </div>
+    <input id="searchBox" type="text" placeholder="ಟೂಲ್ ಹುಡುಕಿ / Search tool..." oninput="filterTools()" />
   </header>
 
   <main>
-    <section class="card" id="quickCard">
-      <div class="card-head">
-        <h2 class="card-title" id="quickTitle"></h2>
-        <span class="badge-count" id="quickBadge"></span>
+    <section class="card cat-sec">
+      <h2 data-kn="1. Calculators (ಲೆಕ್ಕಾಚಾರ)" data-en="1. Calculators">1. Calculators (ಲೆಕ್ಕಾಚಾರ)</h2>
+      <div class="grid">
+        <button class="tool-btn active" type="button" data-key="calc" data-kn="Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)" data-en="Calculator" onclick="openTool(this)">Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)</button>
+        <button class="tool-btn" type="button" data-key="age" data-kn="Age Calculator (ವಯಸ್ಸು)" data-en="Age Calculator" onclick="openTool(this)">Age Calculator (ವಯಸ್ಸು)</button>
+        <button class="tool-btn" type="button" data-key="pct" data-kn="Percentage (ಶೇಕಡಾ)" data-en="Percentage Calculator" onclick="openTool(this)">Percentage (ಶೇಕಡಾ)</button>
+        <button class="tool-btn" type="button" data-key="unit" data-kn="Unit Converter (ಪರಿವರ್ತಕ)" data-en="Unit Converter" onclick="openTool(this)">Unit Converter (ಪರಿವರ್ತಕ)</button>
       </div>
-      <div class="tool-grid" id="quickGrid"></div>
     </section>
 
-    <div id="categoriesArea"></div>
+    <section class="card cat-sec">
+      <h2 data-kn="2. PDF & Docs (ಡಾಕ್ಯುಮೆಂಟ್ ಮತ್ತು PDF)" data-en="2. PDF & Docs">2. PDF & Docs (ಡಾಕ್ಯುಮೆಂಟ್ ಮತ್ತು PDF)</h2>
+      <div class="grid">
+        <button class="tool-btn" type="button" data-key="doc_scan" data-kn="Doc Scanner (ಸ್ಕ್ಯಾನರ್)" data-en="Doc Scanner" onclick="openTool(this)">Doc Scanner (ಸ್ಕ್ಯಾನರ್)</button>
+        <button class="tool-btn" type="button" data-key="img_pdf" data-kn="Image to PDF (ಫೋಟೋ PDF)" data-en="Image to PDF" onclick="openTool(this)">Image to PDF (ಫೋಟೋ PDF)</button>
+        <button class="tool-btn" type="button" data-key="pdf_view" data-kn="PDF Viewer (PDF ಓದು)" data-en="PDF Viewer" onclick="openTool(this)">PDF Viewer (PDF ಓದು)</button>
+        <button class="tool-btn" type="button" data-key="doc_write" data-kn="Doc Writer (ಬರವಣಿಗೆ)" data-en="Doc Writer" onclick="openTool(this)">Doc Writer (ಬರವಣಿಗೆ)</button>
+      </div>
+    </section>
 
-    <section class="workspace" id="workspaceBox"></section>
+    <section class="card cat-sec">
+      <h2 data-kn="3. Productivity (ದೈನಂದಿನ ಸಹಾಯಕ)" data-en="3. Productivity">3. Productivity (ದೈನಂದಿನ ಸಹಾಯಕ)</h2>
+      <div class="grid">
+        <button class="tool-btn" type="button" data-key="notes" data-kn="Notes (ಟಿಪ್ಪಣಿಗಳು)" data-en="Notes" onclick="openTool(this)">Notes (ಟಿಪ್ಪಣಿಗಳು)</button>
+        <button class="tool-btn" type="button" data-key="reminder" data-kn="Reminder (ಜ್ಞಾಪಕ)" data-en="Reminder" onclick="openTool(this)">Reminder (ಜ್ಞಾಪಕ)</button>
+        <button class="tool-btn" type="button" data-key="calendar" data-kn="Calendar (ಕ್ಯಾಲೆಂಡರ್)" data-en="Calendar" onclick="openTool(this)">Calendar (ಕ್ಯಾಲೆಂಡರ್)</button>
+        <button class="tool-btn" type="button" data-key="translator" data-kn="Translator (ಅನುವಾದಕ)" data-en="Translator" onclick="openTool(this)">Translator (ಅನುವಾದಕ)</button>
+      </div>
+    </section>
+
+    <section class="card cat-sec">
+      <h2 data-kn="4. Smart Camera & QR (ಕ್ಯಾಮೆರಾ ಮತ್ತು QR)" data-en="4. Smart Camera & QR">4. Smart Camera & QR (ಕ್ಯಾಮೆರಾ ಮತ್ತು QR)</h2>
+      <div class="grid">
+        <button class="tool-btn" type="button" data-key="qr_scan" data-kn="QR Scanner" data-en="QR Scanner" onclick="openTool(this)">QR Scanner</button>
+        <button class="tool-btn" type="button" data-key="qr_gen" data-kn="QR Generator" data-en="QR Generator" onclick="openTool(this)">QR Generator</button>
+        <button class="tool-btn" type="button" data-key="gps_cam" data-kn="GPS Camera (GPS ಫೋಟೋ)" data-en="GPS Camera" onclick="openTool(this)">GPS Camera (GPS ಫೋಟೋ)</button>
+      </div>
+    </section>
+
+    <section class="work">
+      <h3 id="toolHeading">Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)</h3>
+      <div id="toolBody">
+        <input id="cExpr" placeholder="25 + 15 * 2" />
+        <button class="act" type="button" onclick="doCalc()">=</button>
+        <div class="res" id="cRes"></div>
+      </div>
+    </section>
   </main>
 
   <script>
-    (function () {
-      const STRINGS = {
-        kn: {
-          title: "One 4 All — ಆಲ್-ಇನ್-ಒನ್ ಟೂಲ್ಸ್",
-          sub: "4 ವಿಭಾಗಗಳು • 15 ಟೂಲ್‌ಗಳು • ಅಗತ್ಯವಿರುವವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ",
-          online: "ಆನ್‌ಲೈನ್",
-          offline: "ಆಫ್‌ಲೈನ್ (ಸ್ಥಳೀಯ ಟೂಲ್‌ಗಳು ಸಕ್ರಿಯ)",
-          searchPh: "ಟೂಲ್ ಹೆಸರು ಬರೆದು ತಕ್ಷಣ ಹುಡುಕಿ...",
-          quickTitle: "ಇತ್ತೀಚೆಗೆ ಬಳಸಿದವು (Quick Access)",
-          quickCount: "ಇತ್ತೀಚಿನವು",
-          noRecent: "ಇನ್ನೂ ಯಾವುದೇ ಟೂಲ್ ಬಳಸಿಲ್ಲ. ಕೆಳಗಿನ ಯಾವುದಾದರೂ ಟೂಲ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.",
-          noMatch: "ಹುಡುಕಾಟಕ್ಕೆ ತಕ್ಕ ಟೂಲ್ ಕಂಡುಬಂದಿಲ್ಲ.",
-          selectedPrefix: "ಚಾಲ್ತಿ ಟೂಲ್",
-          calcBtn: "ಲೆಕ್ಕ ಹಾಕಿ",
-          ageBtn: "ವಯಸ್ಸು ಲೆಕ್ಕ ಹಾಕಿ",
-          pctPart: "ಭಾಗ (ಉದಾ: 40)",
-          pctTotal: "ಒಟ್ಟು (ಉದಾ: 200)",
-          pctBtn: "ಶೇಕಡಾ ಕಂಡುಹಿಡಿಯಿರಿ",
-          unitBtn: "ಪರಿವರ್ತಿಸಿ",
-          scanBtn: "ಸ್ಕ್ಯಾನ್ ಪ್ರಭಾವ ನೀಡಿ",
-          scanSave: "ಫೋಟೋ ಡೌನ್‌ಲೋಡ್",
-          docPh: "ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್ ಇಲ್ಲಿ ಬರೆಯಿರಿ...",
-          docSave: "ಆಫ್‌ಲೈನ್ ಸೇವ್",
-          docDl: ".txt ಡೌನ್‌ಲೋಡ್",
-          notePh: "ತ್ವರಿತ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ...",
-          noteBtn: "ಸೇವ್ ಮಾಡಿ",
-          remTxt: "ಜ್ಞಾಪಕದ ವಿಷಯ",
-          remBtn: "ಸೇರಿಸಿ",
-          trPh: "ಅನುವಾದಿಸಲು ವಾಕ್ಯ ಬರೆಯಿರಿ...",
-          trBtn: "ಅನುವಾದಿಸಿ",
-          trOffline: "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದ ಕಾರಣ Translator ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ.",
-          camStart: "ಕ್ಯಾಮೆರಾ ಆರಂಭಿಸಿ",
-          camStop: "ಕ್ಯಾಮೆರಾ ನಿಲ್ಲಿಸಿ",
-          gpsPhotoBtn: "ದಿನಾಂಕ/ಸಮಯ + GPS ಸ್ಟ್ಯಾಂಪ್ ಮಾಡಿ",
-          needNetNote: "ಈ ಟೂಲ್‌ಗೆ ಇಂಟರ್ನೆಟ್ ಅಗತ್ಯವಿದೆ. ಇದನ್ನು ಆನ್‌ಲೈನ್ ಟೂಲ್ ಆಗಿಯೇ ಇಡಲಾಗಿದೆ."
-        },
-        en: {
-          title: "One 4 All — All-in-One Tools",
-          sub: "4 Categories • 15 Tools • Offline-ready tools run locally",
-          online: "Online",
-          offline: "Offline (Local Tools Active)",
-          searchPh: "Type a tool name to search...",
-          quickTitle: "Quick Access (Recently Used)",
-          quickCount: "Recent",
-          noRecent: "No recent tools yet. Tap any tool below.",
-          noMatch: "No matching tools found.",
-          selectedPrefix: "Active Tool",
-          calcBtn: "Calculate",
-          ageBtn: "Calculate Age",
-          pctPart: "Part (e.g. 40)",
-          pctTotal: "Total (e.g. 200)",
-          pctBtn: "Find Percentage",
-          unitBtn: "Convert",
-          scanBtn: "Apply Scan Effect",
-          scanSave: "Download Image",
-          docPh: "Write your document here...",
-          docSave: "Save Offline",
-          docDl: "Download .txt",
-          notePh: "Write a quick note...",
-          noteBtn: "Save",
-          remTxt: "Reminder note",
-          remBtn: "Add",
-          trPh: "Enter text to translate...",
-          trBtn: "Translate",
-          trOffline: "Translator needs internet.",
-          camStart: "Start Camera",
-          camStop: "Stop Camera",
-          gpsPhotoBtn: "Stamp Date/Time + GPS",
-          needNetNote: "This tool requires internet and is kept online."
-        }
-      };
+    var curLang = "kn";
+    var curKey = "calc";
+    var camStream = null;
+    var qrTimer = null;
 
-      const CATEGORIES = [
-        {
-          kn: "1. ಲೆಕ್ಕಾಚಾರ (Calculators)",
-          en: "1. Calculators",
-          tools: [
-            { id: 1, key: "calc", kn: "Calculator (ಸಾಮಾನ್ಯ ಕ್ಯಾಲ್ಕುಲೇಟರ್)", en: "Calculator" },
-            { id: 2, key: "age", kn: "Age Calculator (ವಯಸ್ಸಿನ ಲೆಕ್ಕಾಚಾರ)", en: "Age Calculator" },
-            { id: 3, key: "pct", kn: "Percentage Calculator (ಶೇಕಡಾವಾರು)", en: "Percentage Calculator" },
-            { id: 4, key: "unit", kn: "Unit Converter (ಅಳತೆ/ತೂಕ ಪರಿವರ್ತಕ)", en: "Unit Converter" }
-          ]
-        },
-        {
-          kn: "2. PDF & Docs (ಡಾಕ್ಯುಮೆಂಟ್ ಮತ್ತು ಪಿಡಿಎಫ್)",
-          en: "2. PDF & Docs",
-          tools: [
-            { id: 5, key: "doc_scan", kn: "Doc Scanner (ಕ್ಯಾಮೆರಾ ಸ್ಕ್ಯಾನರ್)", en: "Doc Scanner" },
-            { id: 6, key: "img_pdf", kn: "Image to PDF (ಫೋಟೋದಿಂದ PDF)", en: "Image to PDF" },
-            { id: 7, key: "pdf_view", kn: "PDF Viewer (PDF ಓದಲು)", en: "PDF Viewer" },
-            { id: 8, key: "doc_write", kn: "Doc Writer (ಬರವಣಿಗೆ ಮತ್ತು ಸೇವ್)", en: "Doc Writer" }
-          ]
-        },
-        {
-          kn: "3. Productivity (ದೈನಂದಿನ ಸಹಾಯಕ)",
-          en: "3. Productivity",
-          tools: [
-            { id: 9, key: "notes", kn: "Notes (ಟಿಪ್ಪಣಿಗಳು)", en: "Notes" },
-            { id: 10, key: "reminder", kn: "Reminder (ಜ್ಞಾಪಕ ಅಲಾರ್ಮ್)", en: "Reminder" },
-            { id: 11, key: "calendar", kn: "Calendar (ಕ್ಯಾಲೆಂಡರ್)", en: "Calendar" },
-            { id: 12, key: "translator", kn: "Translator (ಭಾಷಾ ಅನುವಾದಕ)", en: "Translator" }
-          ]
-        },
-        {
-          kn: "4. Smart Camera & QR (ಸ್ಮಾರ್ಟ್ ಕ್ಯಾಮೆರಾ ಮತ್ತು ಕ್ಯೂಆರ್)",
-          en: "4. Smart Camera & QR",
-          tools: [
-            { id: 13, key: "qr_scan", kn: "QR Scanner", en: "QR Scanner" },
-            { id: 14, key: "qr_gen", kn: "QR Generator", en: "QR Generator" },
-            { id: 15, key: "gps_cam", kn: "GPS Camera (ಸ್ಥಳ, ದಿನಾಂಕ ಮತ್ತು ಸಮಯ)", en: "GPS Camera" }
-          ]
-        }
-      ];
-
-      const ALL_TOOLS = CATEGORIES.reduce((acc, c) => acc.concat(c.tools), []);
-
-      function readStorage(key, fallback) {
-        try {
-          const v = localStorage.getItem(key);
-          return v !== null ? v : fallback;
-        } catch (e) {
-          return fallback;
-        }
+    function stopCam() {
+      if (qrTimer) { clearInterval(qrTimer); qrTimer = null; }
+      if (camStream && camStream.getTracks) {
+        camStream.getTracks().forEach(function (t) { t.stop(); });
+        camStream = null;
       }
+    }
 
-      function writeStorage(key, val) {
-        try {
-          localStorage.setItem(key, val);
-        } catch (e) {}
+    function switchLang(l) {
+      curLang = (l === "en") ? "en" : "kn";
+      document.getElementById("knBtn").classList.toggle("active", curLang === "kn");
+      document.getElementById("enBtn").classList.toggle("active", curLang === "en");
+      document.getElementById("mainTitle").textContent = (curLang === "kn") ? "One 4 All — ಟೂಲ್ಸ್" : "One 4 All — Tools";
+      document.querySelectorAll("[data-kn]").forEach(function (el) {
+        var txt = el.getAttribute("data-" + curLang);
+        if (txt) el.textContent = txt;
+      });
+      var activeBtn = document.querySelector(".tool-btn.active");
+      if (activeBtn) {
+        document.getElementById("toolHeading").textContent = activeBtn.textContent;
       }
+    }
 
-      let lang = readStorage("app_lang", "kn") === "en" ? "en" : "kn";
-      let queryText = "";
-      let activeTool = ALL_TOOLS[0];
-      let recentIds = [1, 9, 10];
+    function filterTools() {
+      var q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      document.querySelectorAll(".cat-sec").forEach(function (sec) {
+        var shown = 0;
+        sec.querySelectorAll(".tool-btn").forEach(function (b) {
+          var match = !q || b.textContent.toLowerCase().indexOf(q) !== -1;
+          b.style.display = match ? "" : "none";
+          if (match) shown++;
+        });
+        sec.style.display = shown > 0 ? "" : "none";
+      });
+    }
+
+    function openTool(btn) {
+      stopCam();
+      document.querySelectorAll(".tool-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      curKey = btn.getAttribute("data-key");
+      document.getElementById("toolHeading").textContent = btn.textContent;
+      var body = document.getElementById("toolBody");
+
+      if (curKey === "calc") {
+        body.innerHTML = '<input id="cExpr" placeholder="25 + 15 * 2" /><button class="act" type="button" onclick="doCalc()">=</button><div class="res" id="cRes"></div>';
+      } else if (curKey === "age") {
+        body.innerHTML = '<input type="date" id="dobVal" /><button class="act" type="button" onclick="doAge()">Age</button><div class="res" id="aRes"></div>';
+      } else if (curKey === "pct") {
+        body.innerHTML = '<input type="number" id="p1" placeholder="40" /><input type="number" id="p2" placeholder="200" /><button class="act" type="button" onclick="doPct()">%</button><div class="res" id="pRes"></div>';
+      } else if (curKey === "unit") {
+        body.innerHTML = '<input type="number" id="u1" placeholder="1000" /><select id="uSel"><option value="m2km">m -> km</option><option value="g2kg">g -> kg</option></select><button class="act" type="button" onclick="doUnit()">Convert</button><div class="res" id="uRes"></div>';
+      } else if (curKey === "doc_scan") {
+        body.innerHTML = '<input type="file" id="scanInp" accept="image/*" capture="environment" /><br><button class="act" type="button" onclick="doScan()">Scan</button><canvas id="scanCan" width="300" height="180"></canvas>';
+      } else if (curKey === "pdf_view") {
+        body.innerHTML = '<input type="file" accept="application/pdf" onchange="doPdf(this)" /><div id="pdfBox"></div>';
+      } else if (curKey === "doc_write") {
+        var oldDoc = "";
+        try { oldDoc = localStorage.getItem("one4all_doc") || ""; } catch (e) {}
+        body.innerHTML = '<textarea id="docTxt">' + oldDoc + '</textarea><button class="act" type="button" onclick="doSaveDoc()">Save</button><div class="res" id="docRes"></div>';
+      } else if (curKey === "notes") {
+        var oldNote = "";
+        try { oldNote = localStorage.getItem("one4all_note") || ""; } catch (e) {}
+        body.innerHTML = '<input id="noteInp" value="' + oldNote.replace(/"/g, "&quot;") + '" /><button class="act" type="button" onclick="doSaveNote()">Save</button><div class="res" id="noteRes">' + oldNote + '</div>';
+      } else if (curKey === "reminder") {
+        body.innerHTML = '<input id="remInp" placeholder="Reminder" /><input type="time" id="remTm" /><button class="act" type="button" onclick="doAddRem()">Add</button><div class="res" id="remOut"></div>';
+      } else if (curKey === "calendar") {
+        body.innerHTML = '<div class="res">' + new Date().toLocaleDateString(curLang === "kn" ? "kn-IN" : "en-IN", { dateStyle: "full" }) + '</div>';
+      } else if (curKey === "translator") {
+        body.innerHTML = '<input id="trInp" placeholder="Text..." /><button class="act" type="button" onclick="doTrans()">Translate</button><div class="res" id="trOut"></div>';
+      } else if (curKey === "qr_scan") {
+        body.innerHTML = '<button class="act" type="button" onclick="startQr()">Camera</button><button class="act" type="button" onclick="stopCam()">Stop</button><br><video id="qrVid" autoplay playsinline style="width:260px;display:none;"></video><div class="res" id="qrOut"></div>';
+      } else if (curKey === "gps_cam") {
+        body.innerHTML = '<input type="file" id="gpsInp" accept="image/*" capture="environment" /><br><button class="act" type="button" onclick="doGps()">Stamp GPS + Time</button><div class="res" id="gpsOut"></div><canvas id="gpsCan" width="300" height="200"></canvas>';
+      } else {
+        body.innerHTML = '<div class="res">Ready</div>';
+      }
+    }
+
+    function doCalc() {
+      var ex = document.getElementById("cExpr").value;
       try {
-        const parsed = JSON.parse(readStorage("recent_ids", "[1,9,10]"));
-        if (Array.isArray(parsed) && parsed.length) recentIds = parsed;
-      } catch (e) {}
-
-      let cameraStream = null;
-      let scanTimer = null;
-
-      function stopCamera() {
-        if (scanTimer) {
-          clearInterval(scanTimer);
-          scanTimer = null;
-        }
-        if (cameraStream && cameraStream.getTracks) {
-          cameraStream.getTracks().forEach(tr => tr.stop());
-          cameraStream = null;
-        }
+        if (!/^[0-9+\-*/().\s]+$/.test(ex)) throw 1;
+        document.getElementById("cRes").textContent = "= " + Function("return (" + ex + ")")();
+      } catch (e) {
+        document.getElementById("cRes").textContent = "Invalid";
       }
-
-      function refreshNetworkStatus() {
-        const s = STRINGS[lang];
-        const badge = document.getElementById("netStatus");
-        if (!badge) return;
-        const online = navigator.onLine !== false;
-        badge.textContent = online ? s.online : s.offline;
-        badge.classList.toggle("offline", !online);
-      }
-
-      window.setLang = function (newLang) {
-        lang = newLang === "en" ? "en" : "kn";
-        writeStorage("app_lang", lang);
-        const bKn = document.getElementById("btnKn");
-        const bEn = document.getElementById("btnEn");
-        if (bKn) bKn.classList.toggle("active", lang === "kn");
-        if (bEn) bEn.classList.toggle("active", lang === "en");
-        renderAll();
+    }
+    function doAge() {
+      var d = new Date(document.getElementById("dobVal").value);
+      if (isNaN(d.getTime())) return;
+      var y = Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24 * 365.25));
+      document.getElementById("aRes").textContent = y + " yrs";
+    }
+    function doPct() {
+      var a = parseFloat(document.getElementById("p1").value);
+      var b = parseFloat(document.getElementById("p2").value);
+      if (!b) return;
+      document.getElementById("pRes").textContent = ((a / b) * 100).toFixed(2) + "%";
+    }
+    function doUnit() {
+      var v = parseFloat(document.getElementById("u1").value);
+      var m = document.getElementById("uSel").value;
+      if (isNaN(v)) return;
+      document.getElementById("uRes").textContent = (m === "m2km" ? (v / 1000) + " km" : (v / 1000) + " kg");
+    }
+    function doScan() {
+      var f = document.getElementById("scanInp").files[0];
+      if (!f) return;
+      var img = new Image();
+      img.onload = function () {
+        var c = document.getElementById("scanCan");
+        c.width = img.width; c.height = img.height;
+        var ctx = c.getContext("2d");
+        ctx.filter = "grayscale(100%) contrast(155%)";
+        ctx.drawImage(img, 0, 0);
       };
-
-      window.onSearch = function (val) {
-        queryText = (val || "").trim().toLowerCase();
-        renderCategories();
+      img.src = URL.createObjectURL(f);
+    }
+    function doPdf(inp) {
+      var f = inp.files[0];
+      if (!f) return;
+      document.getElementById("pdfBox").innerHTML = '<iframe class="pdf-box" src="' + URL.createObjectURL(f) + '"></iframe>';
+    }
+    function doSaveDoc() {
+      var t = document.getElementById("docTxt").value;
+      try { localStorage.setItem("one4all_doc", t); } catch (e) {}
+      document.getElementById("docRes").textContent = "Saved";
+    }
+    function doSaveNote() {
+      var t = document.getElementById("noteInp").value;
+      try { localStorage.setItem("one4all_note", t); } catch (e) {}
+      document.getElementById("noteRes").textContent = t;
+    }
+    function doAddRem() {
+      var t = document.getElementById("remInp").value;
+      var tm = document.getElementById("remTm").value;
+      if (!t) return;
+      var div = document.createElement("div");
+      div.textContent = (tm || "--:--") + " - " + t;
+      document.getElementById("remOut").appendChild(div);
+    }
+    function doTrans() {
+      var q = encodeURIComponent(document.getElementById("trInp").value.trim());
+      if (!q) return;
+      var pair = (curLang === "kn") ? "kn|en" : "en|kn";
+      fetch("https://api.mymemory.translated.net/get?q=" + q + "&langpair=" + pair)
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          document.getElementById("trOut").textContent = (d && d.responseData && d.responseData.translatedText) || "";
+        })
+        .catch(function () {
+          document.getElementById("trOut").textContent = "Network needed";
+        });
+    }
+    function startQr() {
+      var v = document.getElementById("qrVid");
+      var o = document.getElementById("qrOut");
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+        .then(function (st) {
+          camStream = st; v.srcObject = st; v.style.display = "block";
+          if ("BarcodeDetector" in window) {
+            var det = new BarcodeDetector({ formats: ["qr_code"] });
+            qrTimer = setInterval(function () {
+              det.detect(v).then(function (codes) {
+                if (codes && codes.length) o.textContent = codes[0].rawValue;
+              }).catch(function () {});
+            }, 500);
+          }
+        })
+        .catch(function () { o.textContent = "Camera unavailable"; });
+    }
+    function doGps() {
+      var f = document.getElementById("gpsInp").files[0];
+      if (!f) return;
+      var now = new Date().toLocaleString();
+      var render = function (gps) {
+        var img = new Image();
+        img.onload = function () {
+          var c = document.getElementById("gpsCan");
+          c.width = img.width; c.height = img.height;
+          var ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          ctx.fillStyle = "rgba(0,0,0,0.75)";
+          ctx.fillRect(0, img.height - 60, img.width, 60);
+          ctx.fillStyle = "#fff";
+          ctx.font = "16px sans-serif";
+          ctx.fillText(now + " | " + gps, 12, img.height - 24);
+          document.getElementById("gpsOut").textContent = now + "\n" + gps;
+        };
+        img.src = URL.createObjectURL(f);
       };
-
-      function chooseTool(tool) {
-        stopCamera();
-        activeTool = tool;
-        recentIds = [tool.id].concat(recentIds.filter(id => id !== tool.id)).slice(0, 4);
-        writeStorage("recent_ids", JSON.stringify(recentIds));
-        renderAll();
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          function (p) { render("GPS: " + p.coords.latitude.toFixed(5) + ", " + p.coords.longitude.toFixed(5)); },
+          function () { render("GPS: Off"); },
+          { timeout: 5000 }
+        );
+      } else {
+        render("GPS: Off");
       }
-
-      function renderAll() {
-        const s = STRINGS[lang];
-        document.getElementById("appTitle").textContent = s.title;
-        document.getElementById("appSub").textContent = s.sub;
-        document.getElementById("searchInput").placeholder = s.searchPh;
-        document.getElementById("quickTitle").textContent = s.quickTitle;
-        document.getElementById("quickBadge").textContent = s.quickCount;
-        refreshNetworkStatus();
-        renderQuick();
-        renderCategories();
-        renderWorkspace();
-      }
-
-      function renderQuick() {
-        const s = STRINGS[lang];
-        const grid = document.getElementById("quickGrid");
-        grid.innerHTML = "";
-        const list = recentIds.map(id => ALL_TOOLS.find(t => t.id === id)).filter(Boolean);
-        if (!list.length) {
-          grid.innerHTML = `<p class="muted-note">${s.noRecent}</p>`;
-          return;
-        }
-        list.forEach(item => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tool-tile" + (item.id === activeTool.id ? " selected" : "");
-          btn.textContent = item[lang];
-          btn.onclick = () => chooseTool(item);
-          grid.appendChild(btn);
-        });
-      }
-
-      function renderCategories() {
-        const s = STRINGS[lang];
-        const wrap = document.getElementById("categoriesArea");
-        wrap.innerHTML = "";
-        let count = 0;
-
-        CATEGORIES.forEach(cat => {
-          const items = cat.tools.filter(item =>
-            !queryText || item.kn.toLowerCase().includes(queryText) || item.en.toLowerCase().includes(queryText)
-          );
-          if (!items.length) return;
-          count += items.length;
-
-          const section = document.createElement("section");
-          section.className = "card";
-          section.innerHTML = `
-            <div class="card-head">
-              <h2 class="card-title">${cat[lang]}</h2>
-              <span class="badge-count">${items.length}</span>
-            </div>
-          `;
-          const grid = document.createElement("div");
-          grid.className = "tool-grid";
-          items.forEach(item => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "tool-tile" + (item.id === activeTool.id ? " selected" : "");
-            btn.textContent = item[lang];
-            btn.onclick = () => chooseTool(item);
-            grid.appendChild(btn);
-          });
-          section.appendChild(grid);
-          wrap.appendChild(section);
-        });
-
-        if (!count) {
-          wrap.innerHTML = `<section class="card"><p class="muted-note">${s.noMatch}</p></section>`;
-        }
-      }
-
-      function renderRemindersHtml() {
-        let list = [];
-        try {
-          list = JSON.parse(readStorage("rem_items", "[]"));
-        } catch (e) {}
-        if (!Array.isArray(list)) return "";
-        return list.map(r => `<div class="rem-row">⏰ ${r.time || "--:--"} — ${r.text}</div>`).join("");
-      }
-
-      function renderWorkspace() {
-        const s = STRINGS[lang];
-        const box = document.getElementById("workspaceBox");
-        let body = "";
-
-        if (activeTool.key === "calc") {
-          body = `<input id="cExpr" placeholder="25 + 15 * 2" /><button type="button" class="primary-btn" onclick="runCalc()">${s.calcBtn}</button><div class="output-box" id="cOut"></div>`;
-        } else if (activeTool.key === "age") {
-          body = `<input type="date" id="dobIn" /><button type="button" class="primary-btn" onclick="runAge()">${s.ageBtn}</button><div class="output-box" id="aOut"></div>`;
-        } else if (activeTool.key === "pct") {
-          body = `<input type="number" id="pPart" placeholder="${s.pctPart}" /><input type="number" id="pTot" placeholder="${s.pctTotal}" /><button type="button" class="primary-btn" onclick="runPct()">${s.pctBtn}</button><div class="output-box" id="pOut"></div>`;
-        } else if (activeTool.key === "unit") {
-          body = `<input type="number" id="uVal" placeholder="1000" /><select id="uMode"><option value="m2km">Meters → KM</option><option value="g2kg">Grams → KG</option></select><button type="button" class="primary-btn" onclick="runUnit()">${s.unitBtn}</button><div class="output-box" id="uOut"></div>`;
-        } else if (activeTool.key === "doc_scan") {
-          body = `<input type="file" id="scanFile" accept="image/*" capture="environment" /><br><button type="button" class="primary-btn" onclick="applyDocScan()">${s.scanBtn}</button><button type="button" class="sec-btn" onclick="downloadCanvas('scanCanvas','scanned-doc.png')">${s.scanSave}</button><div id="scanWrap"><canvas id="scanCanvas" width="320" height="200"></canvas></div>`;
-        } else if (activeTool.key === "pdf_view") {
-          body = `<input type="file" id="pdfFile" accept="application/pdf" onchange="openPdfFile(this)" /><div id="pdfViewerWrap"></div>`;
-        } else if (activeTool.key === "doc_write") {
-          const saved = readStorage("doc_text", "");
-          body = `<textarea id="docArea" placeholder="${s.docPh}">${saved}</textarea><button type="button" class="primary-btn" onclick="saveDoc()">${s.docSave}</button><button type="button" class="sec-btn" onclick="downloadDoc()">${s.docDl}</button><div class="output-box" id="docOut"></div>`;
-        } else if (activeTool.key === "notes") {
-          body = `<input id="noteIn" placeholder="${s.notePh}" /><button type="button" class="primary-btn" onclick="saveNote()">${s.noteBtn}</button><div class="output-box" id="noteOut">${readStorage("quick_note", "")}</div>`;
-        } else if (activeTool.key === "reminder") {
-          body = `<input id="remText" placeholder="${s.remTxt}" /><input type="time" id="remTime" /><button type="button" class="primary-btn" onclick="addReminder()">${s.remBtn}</button><div id="remList">${renderRemindersHtml()}</div>`;
-        } else if (activeTool.key === "calendar") {
-          const today = new Date().toLocaleDateString(lang === "kn" ? "kn-IN" : "en-IN", { dateStyle: "full" });
-          body = `<div class="output-box">${today}</div>`;
-        } else if (activeTool.key === "translator") {
-          body = `<p class="muted-note">${s.needNetNote}</p><input id="trInput" placeholder="${s.trPh}" /><button type="button" class="primary-btn" onclick="runTranslate()">${s.trBtn}</button><div class="output-box" id="trOut"></div>`;
-        } else if (activeTool.key === "qr_scan") {
-          body = `<button type="button" class="primary-btn" onclick="startQrCamera()">${s.camStart}</button><button type="button" class="sec-btn" onclick="stopCamera()">${s.camStop}</button><br><video id="qrVideo" autoplay playsinline style="width:280px;display:none;"></video><div class="output-box" id="qrScanOut"></div>`;
-        } else if (activeTool.key === "gps_cam") {
-          body = `<input type="file" id="gpsPhotoIn" accept="image/*" capture="environment" /><br><button type="button" class="primary-btn" onclick="stampGpsPhoto()">${s.gpsPhotoBtn}</
+    }
+  </script>
+</body>
+</html>
