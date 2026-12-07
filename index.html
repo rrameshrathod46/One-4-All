@@ -1,88 +1,443 @@
 <!DOCTYPE html>
-<html>
+<html lang=kn>
 <head>
 <meta charset=utf-8>
 <meta name=viewport content=width=device-width,initial-scale=1>
-<title>Test</title>
+<title>One 4 All</title>
 <style>
-body{font-family:sans-serif;margin:16px;background:#eef2f8}
-.box{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px}
-.view{display:none}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a}
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e2e8f0;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand{margin:0;font-size:1.15rem;font-weight:800;color:#1e3a8a}
+.lbtn{padding:6px 13px;border-radius:20px;border:1px solid #2563eb;background:#fff;color:#2563eb;font-weight:700;font-size:.85rem}
+.lbtn.on{background:#2563eb;color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+.srch{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font-size:1rem;margin-bottom:14px}
+.sec{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:14px}
+.sec h2{margin:0 0 10px;font-size:.98rem;color:#1d4ed8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+a.app{display:flex;align-items:center;gap:10px;text-decoration:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;color:#0f172a;font-weight:700;font-size:.88rem}
+a.app:active{background:#dbeafe;border-color:#93c5fd}
+.ic{font-size:1.4rem;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#eff6ff;border-radius:10px;flex-shrink:0}
+
+/* Standalone App View */
+.view{display:none;position:fixed;inset:0;z-index:200;background:#f1f5f9;overflow-y:auto;padding-bottom:40px}
 .view:target{display:block}
-button{padding:12px 16px;margin:4px;font-size:16px}
-#errBox{color:red;font-weight:bold;white-space:pre-wrap}
+.ahead{position:sticky;top:0;z-index:210;background:#1d4ed8;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.back{background:#fff;color:#1d4ed8;text-decoration:none;padding:7px 14px;border-radius:10px;font-weight:800;font-size:.9rem}
+.ahead h3{margin:0;font-size:1.05rem}
+.abody{max-width:760px;margin:14px auto;padding:0 14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px}
+
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:.95rem;margin:5px 0 10px;background:#fff}
+textarea{min-height:130px}
+button.btn{padding:10px 15px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;font-size:.92rem;margin:4px 4px 4px 0}
+button.btn.sec{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+button.btn.red{background:#fee2e2;color:#b91c1c;padding:6px 10px;font-size:.8rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res{margin-top:10px;padding:12px;background:#eff6ff;border-radius:10px;color:#1e3a8a;font-weight:700;white-space:pre-line}
+
+/* Calculator */
+.cdisp{width:100%;padding:16px;font-size:1.6rem;font-weight:800;text-align:right;background:#0f172a;color:#fff;border:none;border-radius:12px;margin-bottom:10px}
+.cpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ck{padding:16px 8px;font-size:1.15rem;font-weight:800;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a}
+.ck.op{background:#eff6ff;color:#1d4ed8}
+.ck.eq{background:#2563eb;color:#fff;border-color:#2563eb}
+
+/* Lists & Calendar */
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px;background:#f8fafc}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:10px}
+.cd{padding:9px 2px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-size:.88rem;font-weight:600}
+.cd.tod{background:#2563eb;color:#fff;font-weight:800}
+canvas,video,iframe,img.prv{max-width:100%;border-radius:12px;border:1px solid #cbd5e1;margin-top:10px;display:block}
+iframe.pdfv{width:100%;height:420px}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:#e2e8f0;font-size:.8rem;font-weight:700;margin-right:6px}
 </style>
 </head>
 <body>
-<div id=errBox></div>
+<div id=errBox style="color:red;font-weight:bold;padding:8px"></div>
 
-<div class=box>
-<input id=srch placeholder="Search...">
-<div id=items>
-<p class=it><a href=#vcalc>Calculator</a></p>
-<p class=it><a href=#vnotes>Notes</a></p>
-</div>
+<header class=topbar>
+  <h1 class=brand>One 4 All</h1>
+  <div>
+    <button id=bKn class="lbtn on" type=button>ಕನ್ನಡ</button>
+    <button id=bEn class=lbtn type=button>English</button>
+  </div>
+</header>
+
+<div class=wrap id=home>
+  <input id=srch class=srch placeholder="ಆಪ್ ಹುಡುಕಿ / Search app...">
+
+  <div class=sec>
+    <h2 data-k="1. Calculators (ಲೆಕ್ಕಾಚಾರ)" data-e="1. Calculators">1. Calculators (ಲೆಕ್ಕಾಚಾರ)</h2>
+    <div class=grid>
+      <a class=app href=#v_calc><span class=ic>🧮</span><span data-k="Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)" data-e="Calculator">Calculator (ಕ್ಯಾಲ್ಕುಲೇಟರ್)</span></a>
+      <a class=app href=#v_age><span class=ic>🎂</span><span data-k="Age Calculator (ವಯಸ್ಸು)" data-e="Age Calculator">Age Calculator (ವಯಸ್ಸು)</span></a>
+      <a class=app href=#v_pct><span class=ic>📊</span><span data-k="Percentage (ಶೇಕಡಾ)" data-e="Percentage">Percentage (ಶೇಕಡಾ)</span></a>
+      <a class=app href=#v_unit><span class=ic>⚖️</span><span data-k="Unit Converter (ಪರಿವರ್ತಕ)" data-e="Unit Converter">Unit Converter (ಪರಿವರ್ತಕ)</span></a>
+    </div>
+  </div>
+
+  <div class=sec>
+    <h2 data-k="2. PDF & Docs (ಡಾಕ್ಯುಮೆಂಟ್)" data-e="2. PDF & Docs">2. PDF & Docs (ಡಾಕ್ಯುಮೆಂಟ್)</h2>
+    <div class=grid>
+      <a class=app href=#v_scan><span class=ic>📄</span><span data-k="Doc Scanner (ಸ್ಕ್ಯಾನರ್)" data-e="Doc Scanner">Doc Scanner (ಸ್ಕ್ಯಾನರ್)</span></a>
+      <a class=app href=#v_imgpdf><span class=ic>🖼️</span><span data-k="Image to PDF (ಫೋಟೋ PDF)" data-e="Image to PDF">Image to PDF (ಫೋಟೋ PDF)</span></a>
+      <a class=app href=#v_pdf><span class=ic>📕</span><span data-k="PDF Viewer (PDF ಓದು)" data-e="PDF Viewer">PDF Viewer (PDF ಓದು)</span></a>
+      <a class=app href=#v_doc><span class=ic>✍️</span><span data-k="Doc Writer (ಬರವಣಿಗೆ)" data-e="Doc Writer">Doc Writer (ಬರವಣಿಗೆ)</span></a>
+    </div>
+  </div>
+
+  <div class=sec>
+    <h2 data-k="3. Productivity (ಸಹಾಯಕ)" data-e="3. Productivity">3. Productivity (ಸಹಾಯಕ)</h2>
+    <div class=grid>
+      <a class=app href=#v_notes><span class=ic>📝</span><span data-k="Notes (ಟಿಪ್ಪಣಿಗಳು)" data-e="Notes">Notes (ಟಿಪ್ಪಣಿಗಳು)</span></a>
+      <a class=app href=#v_rem><span class=ic>⏰</span><span data-k="Reminder (ಜ್ಞಾಪಕ)" data-e="Reminder">Reminder (ಜ್ಞಾಪಕ)</span></a>
+      <a class=app href=#v_cal><span class=ic>📅</span><span data-k="Calendar (ಕ್ಯಾಲೆಂಡರ್)" data-e="Calendar">Calendar (ಕ್ಯಾಲೆಂಡರ್)</span></a>
+      <a class=app href=#v_tr><span class=ic>🌐</span><span data-k="Translator (ಅನುವಾದಕ)" data-e="Translator">Translator (ಅನುವಾದಕ)</span></a>
+    </div>
+  </div>
+
+  <div class=sec>
+    <h2 data-k="4. Smart Camera & QR" data-e="4. Smart Camera & QR">4. Smart Camera & QR</h2>
+    <div class=grid>
+      <a class=app href=#v_qrs><span class=ic>📷</span><span>QR Scanner</span></a>
+      <a class=app href=#v_qrg><span class=ic>🔳</span><span>QR Generator</span></a>
+      <a class=app href=#v_gps><span class=ic>📍</span><span data-k="GPS Camera (GPS ಫೋಟೋ)" data-e="GPS Camera">GPS Camera (GPS ಫೋಟೋ)</span></a>
+    </div>
+  </div>
 </div>
 
-<div id=vcalc class="box view">
-<a href=#top>Back</a>
-<h3>Calculator</h3>
-<input id=out value="">
-<div>
-<button type=button class=num>2</button>
-<button type=button class=num>+</button>
-<button type=button class=num>3</button>
-<button type=button id=eq>=</button>
-<button type=button id=clr>C</button>
-</div>
+<!-- 1. Calculator -->
+<div id=v_calc class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Calculator</h3></div>
+  <div class=abody><div class=card>
+    <input id=cOut class=cdisp readonly value=0>
+    <div class=cpad id=cPad>
+      <button type=button class="ck op" data-k=C>C</button>
+      <button type=button class="ck op" data-k=B>⌫</button>
+      <button type=button class="ck op" data-k=%>%</button>
+      <button type=button class="ck op" data-k=/>÷</button>
+      <button type=button class=ck data-k=7>7</button>
+      <button type=button class=ck data-k=8>8</button>
+      <button type=button class=ck data-k=9>9</button>
+      <button type=button class="ck op" data-k=*>×</button>
+      <button type=button class=ck data-k=4>4</button>
+      <button type=button class=ck data-k=5>5</button>
+      <button type=button class=ck data-k=6>6</button>
+      <button type=button class="ck op" data-k=->−</button>
+      <button type=button class=ck data-k=1>1</button>
+      <button type=button class=ck data-k=2>2</button>
+      <button type=button class=ck data-k=3>3</button>
+      <button type=button class="ck op" data-k=+>+</button>
+      <button type=button class=ck data-k=00>00</button>
+      <button type=button class=ck data-k=0>0</button>
+      <button type=button class=ck data-k=.>.</button>
+      <button type=button class="ck eq" data-k==>=</button>
+    </div>
+    <div id=cHist class=res style="display:none"></div>
+  </div></div>
 </div>
 
-<div id=vnotes class="box view">
-<a href=#top>Back</a>
-<h3>Notes</h3>
-<input id=nin>
-<button type=button id=nadd>Add</button>
-<div id=nlist></div>
+<!-- 2. Age Calculator -->
+<div id=v_age class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Age Calculator</h3></div>
+  <div class=abody><div class=card>
+    <label>Date of Birth (ಜನ್ಮ ದಿನಾಂಕ)</label>
+    <input type=date id=dob>
+    <button type=button class=btn id=ageGo>Calculate Age</button>
+    <div id=ageOut class=res style="display:none"></div>
+  </div></div>
+</div>
+
+<!-- 3. Percentage -->
+<div id=v_pct class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Percentage Calculator</h3></div>
+  <div class=abody><div class=card>
+    <select id=pctMode>
+      <option value=marks>Marks % (ಪಡೆದ ಅಂಕ / ಒಟ್ಟು ಅಂಕ)</option>
+      <option value=of>X % of Y (ಮೊತ್ತದ ಶೇಕಡಾ)</option>
+      <option value=disc>Discount % (ಮೂಲ ಬೆಲೆ ಮತ್ತು ಡಿಸ್ಕೌಂಟ್ %)</option>
+    </select>
+    <div class=row2>
+      <input type=number id=p1 placeholder="Value 1">
+      <input type=number id=p2 placeholder="Value 2">
+    </div>
+    <button type=button class=btn id=pctGo>Calculate</button>
+    <div id=pctOut class=res style="display:none"></div>
+  </div></div>
+</div>
+
+<!-- 4. Unit Converter -->
+<div id=v_unit class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Unit Converter</h3></div>
+  <div class=abody><div class=card>
+    <input type=number id=uIn placeholder="Enter value (ಉದಾ: 100)">
+    <select id=uCat>
+      <option value=m_km>Meters → Kilometers</option>
+      <option value=km_m>Kilometers → Meters</option>
+      <option value=ft_m>Feet → Meters</option>
+      <option value=m_ft>Meters → Feet</option>
+      <option value=g_kg>Grams → Kilograms</option>
+      <option value=kg_g>Kilograms → Grams</option>
+      <option value=c_f>Celsius (°C) → Fahrenheit (°F)</option>
+      <option value=f_c>Fahrenheit (°F) → Celsius (°C)</option>
+    </select>
+    <div id=uOut class=res>0</div>
+  </div></div>
+</div>
+
+<!-- 5. Doc Scanner -->
+<div id=v_scan class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Doc Scanner</h3></div>
+  <div class=abody><div class=card>
+    <input type=file id=scFile accept=image/* capture=environment>
+    <div>
+      <button type=button class="btn sec" data-f=orig>Original</button>
+      <button type=button class="btn sec" data-f=magic>Magic Color</button>
+      <button type=button class="btn sec" data-f=bw>B&W Doc</button>
+      <button type=button class=btn id=scDl>Download PNG</button>
+    </div>
+    <canvas id=scCan></canvas>
+  </div></div>
+</div>
+
+<!-- 6. Image to PDF -->
+<div id=v_imgpdf class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Image to PDF</h3></div>
+  <div class=abody><div class=card>
+    <input type=file id=ipFiles accept=image/* multiple>
+    <button type=button class=btn id=ipMake>Create & Download PDF</button>
+    <div id=ipMsg class=res style="display:none"></div>
+    <div id=ipPrev></div>
+  </div></div>
+</div>
+
+<!-- 7. PDF Viewer -->
+<div id=v_pdf class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>PDF Viewer</h3></div>
+  <div class=abody><div class=card>
+    <input type=file id=pdfIn accept=application/pdf>
+    <div id=pdfBox></div>
+  </div></div>
+</div>
+
+<!-- 8. Doc Writer -->
+<div id=v_doc class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Doc Writer</h3></div>
+  <div class=abody><div class=card>
+    <input id=docTitle placeholder="Document Title (ಶೀರ್ಷಿಕೆ)">
+    <textarea id=docBody placeholder="ಇಲ್ಲಿ ಬರೆಯಿರಿ / Start typing..."></textarea>
+    <div><span id=docCnt class=pill>0 words | 0 chars</span></div><br>
+    <button type=button class=btn id=docSave>Save</button>
+    <button type=button class="btn sec" id=docTxt>Download .txt</button>
+    <button type=button class="btn sec" id=docWord>Download .doc</button>
+    <div id=docOut class=res style="display:none"></div>
+  </div></div>
+</div>
+
+<!-- 9. Notes -->
+<div id=v_notes class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Notes</h3></div>
+  <div class=abody><div class=card>
+    <input id=nTitle placeholder="Title (ಶೀರ್ಷಿಕೆ)">
+    <textarea id=nText placeholder="Write note..."></textarea>
+    <button type=button class=btn id=nAdd>Save Note</button>
+    <div id=nList></div>
+  </div></div>
+</div>
+
+<!-- 10. Reminder -->
+<div id=v_rem class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Reminder</h3></div>
+  <div class=abody><div class=card>
+    <input id=rTitle placeholder="Reminder title (ಜ್ಞಾಪಕ)">
+    <div class=row2>
+      <input type=date id=rDate>
+      <input type=time id=rTime>
+    </div>
+    <button type=button class=btn id=rAdd>Add Reminder</button>
+    <div id=rList></div>
+  </div></div>
+</div>
+
+<!-- 11. Calendar -->
+<div id=v_cal class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Calendar</h3></div>
+  <div class=abody><div class=card>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button type=button class="btn sec" id=calPrev>◀</button>
+      <strong id=calHead></strong>
+      <button type=button class="btn sec" id=calNext>▶</button>
+    </div>
+    <div class=cgrid id=calGrid></div>
+    <div id=calInfo class=res></div>
+  </div></div>
+</div>
+
+<!-- 12. Translator -->
+<div id=v_tr class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Translator</h3></div>
+  <div class=abody><div class=card>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <strong id=trPair>ಕನ್ನಡ → English</strong>
+      <button type=button class="btn sec" id=trSwap>⇄ Swap</button>
+    </div>
+    <textarea id=trIn placeholder="Enter text..."></textarea>
+    <button type=button class=btn id=trGo>Translate</button>
+    <button type=button class="btn sec" id=trCopy>Copy</button>
+    <div id=trOut class=res style="display:none"></div>
+  </div></div>
+</div>
+
+<!-- 13. QR Scanner -->
+<div id=v_qrs class=view>
+  <div class=ahead><a class=back href=#home id=qrClose>← ಹಿಂದಕ್ಕೆ</a><h3>QR Scanner</h3></div>
+  <div class=abody><div class=card>
+    <button type=button class=btn id=qrCamOn>Start Camera</button>
+    <button type=button class="btn sec" id=qrCamOff>Stop</button>
+    <input type=file id=qrImgFile accept=image/*>
+    <video id=qrVid autoplay playsinline style="width:280px;display:none"></video>
+    <div id=qrRes class=res style="display:none"></div>
+    <button type=button class="btn sec" id=qrCopy style="display:none">Copy Result</button>
+  </div></div>
+</div>
+
+<!-- 14. QR Generator -->
+<div id=v_qrg class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>QR Generator</h3></div>
+  <div class=abody><div class=card>
+    <input id=qgIn placeholder="URL, Text or UPI ID...">
+    <button type=button class=btn id=qgGo>Generate QR</button>
+    <div id=qgBox></div>
+  </div></div>
+</div>
+
+<!-- 15. GPS Camera -->
+<div id=v_gps class=view>
+  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>GPS Camera</h3></div>
+  <div class=abody><div class=card>
+    <input type=file id=gpFile accept=image/* capture=environment>
+    <button type=button class=btn id=gpGo>Capture with GPS & Time</button>
+    <button type=button class="btn sec" id=gpDl>Download Photo</button>
+    <div id=gpInfo class=res style="display:none"></div>
+    <canvas id=gpCan></canvas>
+  </div></div>
 </div>
 
 <script>
 window.onerror = function(m, u, l) {
-  document.getElementById("errBox").textContent += "JS ERROR (line " + l + "): " + m + "\n";
+  document.getElementById("errBox").textContent = "Error (" + l + "): " + m;
 };
 
-try {
-  var out = document.getElementById("out");
-  var nums = document.getElementsByClassName("num");
-  for (var i = 0; i < nums.length; i++) {
-    nums[i].onclick = function() {
-      out.value = out.value + this.textContent;
-    };
+var lang = "kn";
+function setLang(l) {
+  lang = l;
+  document.getElementById("bKn").className = l === "kn" ? "lbtn on" : "lbtn";
+  document.getElementById("bEn").className = l === "en" ? "lbtn on" : "lbtn";
+  var els = document.querySelectorAll("[data-k]");
+  for (var i = 0; i < els.length; i++) {
+    els[i].textContent = els[i].getAttribute(l === "kn" ? "data-k" : "data-e");
   }
-  document.getElementById("eq").onclick = function() {
-    out.value = eval(out.value);
-  };
-  document.getElementById("clr").onclick = function() {
-    out.value = "";
-  };
-
-  document.getElementById("nadd").onclick = function() {
-    var v = document.getElementById("nin").value;
-    if (v) {
-      document.getElementById("nlist").innerHTML += "<p>" + v + "</p>";
-      document.getElementById("nin").value = "";
-    }
-  };
-
-  document.getElementById("srch").oninput = function() {
-    var q = this.value.toLowerCase();
-    var list = document.getElementsByClassName("it");
-    for (var j = 0; j < list.length; j++) {
-      list[j].style.display = list[j].textContent.toLowerCase().indexOf(q) > -1 ? "" : "none";
-    }
-  };
-} catch (e) {
-  document.getElementById("errBox").textContent += "CATCH ERROR: " + e.message;
+  var backs = document.getElementsByClassName("back");
+  for (var j = 0; j < backs.length; j++) {
+    backs[j].textContent = l === "kn" ? "← ಹಿಂದಕ್ಕೆ" : "← Back";
+  }
 }
-</script>
-</body>
-</html>
+document.getElementById("bKn").onclick = function() { setLang("kn"); };
+document.getElementById("bEn").onclick = function() { setLang("en"); };
+
+/* Search */
+document.getElementById("srch").oninput = function() {
+  var q = this.value.toLowerCase();
+  var secs = document.getElementsByClassName("sec");
+  for (var i = 0; i < secs.length; i++) {
+    var apps = secs[i].getElementsByClassName("app");
+    var show = 0;
+    for (var j = 0; j < apps.length; j++) {
+      var ok = apps[j].textContent.toLowerCase().indexOf(q) > -1;
+      apps[j].style.display = ok ? "flex" : "none";
+      if (ok) show++;
+    }
+    secs[i].style.display = show > 0 ? "block" : "none";
+  }
+};
+
+/* 1. Calculator */
+var cExp = "";
+var cOut = document.getElementById("cOut");
+var cHist = document.getElementById("cHist");
+var cKeys = document.getElementById("cPad").getElementsByTagName("button");
+for (var i = 0; i < cKeys.length; i++) {
+  cKeys[i].onclick = function() {
+    var k = this.getAttribute("data-k");
+    if (k === "C") {
+      cExp = "";
+      cOut.value = "0";
+    } else if (k === "B") {
+      cExp = cExp.slice(0, -1);
+      cOut.value = cExp || "0";
+    } else if (k === "=") {
+      try {
+        var ans = eval(cExp);
+        cHist.style.display = "block";
+        cHist.textContent = cExp + " = " + ans + "\n" + cHist.textContent;
+        cExp = String(ans);
+        cOut.value = cExp;
+      } catch (e) {
+        cOut.value = "Error";
+        cExp = "";
+      }
+    } else {
+      cExp += k;
+      cOut.value = cExp;
+    }
+  };
+}
+
+/* 2. Age Calculator */
+document.getElementById("ageGo").onclick = function() {
+  var val = document.getElementById("dob").value;
+  if (!val) return;
+  var dob = new Date(val);
+  var now = new Date();
+  var y = now.getFullYear() - dob.getFullYear();
+  var m = now.getMonth() - dob.getMonth();
+  var d = now.getDate() - dob.getDate();
+  if (d < 0) { m--; d += 30; }
+  if (m < 0) { y--; m += 12; }
+  var nextB = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+  if (nextB < now) nextB.setFullYear(now.getFullYear() + 1);
+  var daysLeft = Math.ceil((nextB - now) / 86400000);
+  var box = document.getElementById("ageOut");
+  box.style.display = "block";
+  box.textContent = y + " Years, " + m + " Months, " + d + " Days\nNext Birthday in: " + daysLeft + " days";
+};
+
+/* 3. Percentage */
+document.getElementById("pctGo").onclick = function() {
+  var mode = document.getElementById("pctMode").value;
+  var a = parseFloat(document.getElementById("p1").value);
+  var b = parseFloat(document.getElementById("p2").value);
+  if (isNaN(a) || isNaN(b) || !b) return;
+  var box = document.getElementById("pctOut");
+  box.style.display = "block";
+  if (mode === "marks") box.textContent = ((a / b) * 100).toFixed(2) + "%";
+  if (mode === "of") box.textContent = ((a / 100) * b).toFixed(2);
+  if (mode === "disc") {
+    var save = (a * b) / 100;
+    box.textContent = "Final Price: " + (a - save).toFixed(2) + " (Saved: " + save.toFixed(2) + ")";
+  }
+};
+
+/* 4. Unit Converter */
+function runUnit() {
+  var v = parseFloat(document.getElementById("uIn").value);
+  var t = document.getElementById("uCat").value;
+  var out = document.getElementById("uOut");
+  if (isNaN(v)) { out.textContent = "0"; return; }
+  if (t === "m_km") out.textContent = (v / 1000) + " km";
+  if (t === "km_m") out.textContent = (v * 1000) + " m";
+  if (t === "ft_m") out.textContent = (v * 0.3048).toFixed(3) + " m";
+  if (t === "m_ft") out.textContent = (v * 3.28084).toFixed(3) + " ft";
+  if
