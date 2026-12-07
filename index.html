@@ -19,6 +19,7 @@ body{margin:0;background:#f1f5f9;color:#0f172a}
 a.app{display:flex;align-items:center;gap:10px;text-decoration:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;color:#0f172a;font-weight:700;font-size:.88rem}
 a.app:active{background:#dbeafe;border-color:#93c5fd}
 .ic{font-size:1.4rem;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#eff6ff;border-radius:10px;flex-shrink:0}
+
 .view{display:none;position:fixed;inset:0;z-index:200;background:#f1f5f9;overflow-y:auto;padding-bottom:40px}
 .view:target{display:block}
 .ahead{position:sticky;top:0;z-index:210;background:#1d4ed8;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px}
@@ -26,6 +27,7 @@ a.app:active{background:#dbeafe;border-color:#93c5fd}
 .ahead h3{margin:0;font-size:1.05rem}
 .abody{max-width:760px;margin:14px auto;padding:0 14px}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px}
+
 input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:.95rem;margin:5px 0 10px;background:#fff}
 textarea{min-height:130px}
 button.btn{padding:10px 15px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;font-size:.92rem;margin:4px 4px 4px 0}
@@ -33,11 +35,13 @@ button.btn.sec{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
 button.btn.red{background:#fee2e2;color:#b91c1c;padding:6px 10px;font-size:.8rem}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .res{margin-top:10px;padding:12px;background:#eff6ff;border-radius:10px;color:#1e3a8a;font-weight:700;white-space:pre-line}
+
 .cdisp{width:100%;padding:16px;font-size:1.6rem;font-weight:800;text-align:right;background:#0f172a;color:#fff;border:none;border-radius:12px;margin-bottom:10px}
 .cpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .ck{padding:16px 8px;font-size:1.15rem;font-weight:800;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a}
 .ck.op{background:#eff6ff;color:#1d4ed8}
 .ck.eq{background:#2563eb;color:#fff;border-color:#2563eb}
+
 .item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px;background:#f8fafc}
 .cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:10px}
 .cd{padding:9px 2px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-size:.88rem;font-weight:600}
@@ -214,94 +218,3 @@ iframe.pdfv{width:100%;height:420px}
     <textarea id=docBody placeholder="Start typing..."></textarea>
     <div><span id=docCnt class=pill>0 words | 0 chars</span></div><br>
     <button type=button class=btn id=docSave>Save</button>
-    <button type=button class="btn sec" id=docTxt>Download .txt</button>
-    <button type=button class="btn sec" id=docWord>Download .doc</button>
-    <div id=docOut class=res style="display:none"></div>
-  </div></div>
-</div>
-
-<div id=v_notes class=view>
-  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Notes</h3></div>
-  <div class=abody><div class=card>
-    <input id=nTitle placeholder="Title">
-    <textarea id=nText placeholder="Write note..."></textarea>
-    <button type=button class=btn id=nAdd>Save Note</button>
-    <div id=nList></div>
-  </div></div>
-</div>
-
-<div id=v_rem class=view>
-  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Reminder</h3></div>
-  <div class=abody><div class=card>
-    <input id=rTitle placeholder="Reminder title">
-    <div class=row2>
-      <input type=date id=rDate>
-      <input type=time id=rTime>
-    </div>
-    <button type=button class=btn id=rAdd>Add Reminder</button>
-    <div id=rList></div>
-  </div></div>
-</div>
-
-<div id=v_cal class=view>
-  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Calendar</h3></div>
-  <div class=abody><div class=card>
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <button type=button class="btn sec" id=calPrev>◀</button>
-      <strong id=calHead></strong>
-      <button type=button class="btn sec" id=calNext>▶</button>
-    </div>
-    <div class=cgrid id=calGrid></div>
-    <div id=calInfo class=res></div>
-  </div></div>
-</div>
-
-<div id=v_tr class=view>
-  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>Translator</h3></div>
-  <div class=abody><div class=card>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-      <strong id=trPair>ಕನ್ನಡ → English</strong>
-      <button type=button class="btn sec" id=trSwap>⇄ Swap</button>
-    </div>
-    <textarea id=trIn placeholder="Enter text..."></textarea>
-    <button type=button class=btn id=trGo>Translate</button>
-    <button type=button class="btn sec" id=trCopy>Copy</button>
-    <div id=trOut class=res style="display:none"></div>
-  </div></div>
-</div>
-
-<div id=v_qrs class=view>
-  <div class=ahead><a class=back href=#home id=qrClose>← ಹಿಂದಕ್ಕೆ</a><h3>QR Scanner</h3></div>
-  <div class=abody><div class=card>
-    <button type=button class=btn id=qrCamOn>Start Camera</button>
-    <button type=button class="btn sec" id=qrCamOff>Stop</button>
-    <input type=file id=qrImgFile accept=image/*>
-    <video id=qrVid autoplay playsinline style="width:280px;display:none"></video>
-    <div id=qrRes class=res style="display:none"></div>
-    <button type=button class="btn sec" id=qrCopy style="display:none">Copy Result</button>
-  </div></div>
-</div>
-
-<div id=v_qrg class=view>
-  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>QR Generator</h3></div>
-  <div class=abody><div class=card>
-    <input id=qgIn placeholder="URL, Text or UPI ID...">
-    <button type=button class=btn id=qgGo>Generate QR</button>
-    <div id=qgBox></div>
-  </div></div>
-</div>
-
-<div id=v_gps class=view>
-  <div class=ahead><a class=back href=#home>← ಹಿಂದಕ್ಕೆ</a><h3>GPS Camera</h3></div>
-  <div class=abody><div class=card>
-    <input type=file id=gpFile accept=image/* capture=environment>
-    <button type=button class=btn id=gpGo>Capture with GPS & Time</button>
-    <button type=button class="btn sec" id=gpDl>Download Photo</button>
-    <div id=gpInfo class=res style="display:none"></div>
-    <canvas id=gpCan></canvas>
-  </div></div>
-</div>
-
-<script src=app.js?v=1></script>
-</body>
-</html>
